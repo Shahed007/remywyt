@@ -16,8 +16,8 @@ export interface Job {
 
 export interface FilterState {
   selectedIndustries: string[];
-  selectedRegions: string[];
-  selectedEmploymentTypes: string[];
+  selectedRegions: string;
+  selectedEmploymentTypes: string;
 }
 
 export type ViewMode = "grid" | "list";

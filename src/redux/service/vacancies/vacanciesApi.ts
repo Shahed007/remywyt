@@ -7,12 +7,36 @@ const vacanciesApi = baseApi.injectEndpoints({
   endpoints: (build) => ({
     getVacancies: build.query<any, { params: TQuery[] }>({
       query: ({ params }) => ({
-        url: "/vacancies/public",
+        url: "/vacancies",
         method: "GET",
         params: buildSearchQuery(params),
       }),
       providesTags: ["vacancies"],
     }),
+  getSearchVacancies: build.query({
+  query: ({ query, city, industryIds, region, employmentType }) => {
+    const params = new URLSearchParams();
+ 
+    if (query) params.append("query", query);
+    if (city) params.append("city", city);
+    if (industryIds) params.append("industryIds", industryIds);
+    if (region) params.append("region", region);
+    if (employmentType) params.append("employmentType", employmentType);
+
+    return {
+      url: `/vacancies?${params.toString()}`,
+      method: "GET",
+    };
+  },
+  providesTags: ["vacancies"]
+}),
+    getTheFilterVacancies: build.query({
+      query: () => ({
+        url: `/vacancies/filters`,
+        method: "GET"
+      }),
+      providesTags: ["vacancies"]
+    })
     // getSingleVacancy: build.query<any, string>({
     //   query: (id) => ({
     //     url: `/vacancies/${id}`,
@@ -48,6 +72,8 @@ const vacanciesApi = baseApi.injectEndpoints({
 });
 export const {
   useGetVacanciesQuery,
+  useGetSearchVacanciesQuery,
+  useGetTheFilterVacanciesQuery
   //   useGetSingleVacancyQuery,
   //   useUpdatedVacancyMutation,
   //   useDeleteVacancyMutation,

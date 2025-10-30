@@ -215,8 +215,8 @@ export const regions = [
 ];
 
 export const employmentTypes = [
-  "Full-Time",
-  "Part-Time",
+  "Full Time",
+  "Part Time",
   "Contract",
   "Temporary",
   "Internship",

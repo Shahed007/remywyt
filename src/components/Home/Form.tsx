@@ -4,8 +4,10 @@ import { Search } from "lucide-react";
 import { useState } from "react";
 
 export default function SearchForm() {
+    const [location, setLocation] = useState("");
+
   const [query, setQuery] = useState("");
-  const [location, setLocation] = useState("");
+
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();

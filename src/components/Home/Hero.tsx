@@ -7,6 +7,7 @@ import hero2 from "@/assets/home/Right - Yellow Helmet.png";
 
 
 export default function Hero() {
+  
   return (
     <div className="bg-[#ffffff] ">
       <section className="relative mx-auto    md:mb-24 mb-16">

@@ -1,63 +1,70 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
 import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 
 import { FilterState, ViewMode, FilterTab } from "@/types/job";
-import { employmentTypes, industries, regions } from "@/data/jobs";
+import { employmentTypes, } from "@/data/jobs";
 import { getFilterTitle, hasActiveFilters } from "@/utils/filterHelpers";
 import { JobList } from "@/components/Service-Component/JobList";
-
-// import { usePagination } from "@/hooks/usePagination";
 import { ViewToggle } from "@/components/Service-Component/ViewToggle";
 import { Pagination } from "@/components/Service-Component/Pagination";
 import { JobSearchForm } from "@/components/Service-Component/SearchForm";
 
 import craneImg from "@/assets/Crane.png";
 import ServiceSection from "@/components/Home/ServiceSection";
-// import { useJobFilters } from "@/hooks/useJobFiltters";
-import { useGetVacanciesQuery } from "@/redux/service/vacancies/vacanciesApi";
+import { useGetSearchVacanciesQuery, useGetTheFilterVacanciesQuery } from "@/redux/service/vacancies/vacanciesApi";
 
-export default function JobSearchPage() {
+ function JobSearchPage() {
   const [searchTerm, setSearchTerm] = useState("");
   const [location, setLocation] = useState("");
   const [showFilters, setShowFilters] = useState(false);
   const [activeTab, setActiveTab] = useState<FilterTab>("industry");
   const [viewMode, setViewMode] = useState<ViewMode>("grid");
-  const [currentPage, setCurrentPage] = useState(1);
+  const {data: filterData, isLoading: filterDataLoading} = useGetTheFilterVacanciesQuery(undefined)
+
+  const allIndustries = filterData?.data?.industries
+  const allRegions = filterData?.data?.regions
+  console.log(allRegions);
+
   const [filters, setFilters] = useState<FilterState>({
-    selectedIndustries: [],
-    selectedRegions: [],
-    selectedEmploymentTypes: [],
-  });
-  const { data, isLoading } = useGetVacanciesQuery({
-    params: [
-      {
-        name: "page",
-        value: currentPage,
-      },
-    ],
+    selectedIndustries: [], // array of strings (multi)
+    selectedRegions: "",    // single string (not array!)
+    selectedEmploymentTypes: "", // single string
   });
 
-  // const jobsPerPage = 9;
+  // console.log(filters.selectedIndustries[0]);
 
-  // ✅ This will now work if useJobFilters is implemented correctly
-  // const filteredJobs = useJobFilters(jobsData, searchTerm, location, filters);
-  // const { currentItems: currentJobs, totalPages } = usePagination(
-  //   filteredJobs,
-  //   jobsPerPage,
-  //   currentPage
-  // );
+
+
+  // Sync URL search params on mount
+  useEffect(() => {
+    const searchParams = new URLSearchParams(window.location.search);
+    const query = searchParams.get("query") || "";
+    const loc = searchParams.get("location") || "";
+    setSearchTerm(query);
+    setLocation(loc);
+  }, []);
+
+  // API query — send filters directly; no client-side filtering
+  const { data, isLoading } = useGetSearchVacanciesQuery({
+    query: searchTerm,
+    city: location,
+    idustryIds: filters.selectedIndustries.length > 0 ? filters.selectedIndustries : undefined,
+    region: filters.selectedRegions.toLowerCase() || undefined, // single string
+    employmentType: filters.selectedEmploymentTypes || undefined,
+  });
 
   const filterPanelRef = useRef<HTMLDivElement>(null);
 
-  // Handle filter selection
   const handleFilterChange = (
     type: "industry" | "region" | "employment",
     value: string
   ) => {
     setFilters((prev) => {
       if (type === "industry") {
+        // Toggle in array
         return {
           ...prev,
           selectedIndustries: prev.selectedIndustries.includes(value)
@@ -65,47 +72,42 @@ export default function JobSearchPage() {
             : [...prev.selectedIndustries, value],
         };
       } else if (type === "region") {
+        // Single select: toggle off if same value
         return {
           ...prev,
-          selectedRegions: prev.selectedRegions.includes(value)
-            ? prev.selectedRegions.filter((item) => item !== value)
-            : [...prev.selectedRegions, value],
+          selectedRegions: prev.selectedRegions === value ? "" : value,
         };
       } else {
+        // Employment type: single select
         return {
           ...prev,
-          selectedEmploymentTypes: prev.selectedEmploymentTypes.includes(value)
-            ? prev.selectedEmploymentTypes.filter((item) => item !== value)
-            : [...prev.selectedEmploymentTypes, value],
+          selectedEmploymentTypes:
+            prev.selectedEmploymentTypes === value ? "" : value,
         };
       }
     });
   };
 
-  // Clear all filters
   const clearFilters = () => {
     setFilters({
       selectedIndustries: [],
-      selectedRegions: [],
-      selectedEmploymentTypes: [],
+      selectedRegions: "",
+      selectedEmploymentTypes: "",
     });
     setActiveTab("industry");
   };
 
-  // Apply filters and close panel
   const applyFilters = () => {
     setShowFilters(false);
-    setCurrentPage(1); // Reset pagination
     setActiveTab("industry");
   };
 
-  // Open filter panel
   const openFilters = () => {
     setShowFilters(true);
     setActiveTab("industry");
   };
 
-  // Close panel when clicking outside
+  // Close filter panel on outside click
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (
@@ -129,8 +131,6 @@ export default function JobSearchPage() {
         <div className="flex flex-col lg:flex-row items-center lg:items-start justify-between gap-10 bg-[#f8f7f7] p-10 rounded-xl shadow-md">
           {/* Text & Form */}
           <div className="flex-1 max-w-3xl relative">
-            {" "}
-            {/* ✅ Added 'relative' for absolute positioning */}
             <h1 className="text-4xl font-bold text-gray-900 mb-4 leading-tight">
               Vacancies for every talent
             </h1>
@@ -139,7 +139,9 @@ export default function JobSearchPage() {
               industries for skilled technical professionals ready to make an
               impact. Explore new roles that match your expertise and ambitions.
             </p>
+
             <JobSearchForm
+           
               searchTerm={searchTerm}
               location={location}
               onSearchChange={setSearchTerm}
@@ -148,13 +150,14 @@ export default function JobSearchPage() {
               filterTitle={getFilterTitle(filters)}
               hasActiveFilters={hasActiveFilters(filters)}
             />
-            {/* Inline Filter Panel - appears below search form */}
+
+            {/* Filter Panel */}
             {showFilters && (
               <div
                 ref={filterPanelRef}
                 className="absolute z-50 top-full left-0 w-full mt-2 bg-white border border-gray-200 rounded-xl shadow-lg p-5"
               >
-                {/* Tab Navigation */}
+                {/* Tabs */}
                 <div className="flex border-b border-gray-200 mb-4">
                   <button
                     onClick={() => setActiveTab("industry")}
@@ -190,50 +193,92 @@ export default function JobSearchPage() {
 
                 {/* Filter Options */}
                 <div className="flex flex-wrap gap-2 mb-5">
-                  {activeTab === "industry" &&
-                    industries.map((ind) => (
+                  {activeTab === "industry" && (
+                    <>
                       <button
-                        key={ind}
-                        onClick={() => handleFilterChange("industry", ind)}
+                        onClick={() => setFilters((prev) => ({ ...prev, selectedIndustries: [] }))}
                         className={`px-3 py-1.5 text-sm rounded-lg border transition-colors ${
-                          filters.selectedIndustries.includes(ind)
+                          filters.selectedIndustries.length === 0
                             ? "bg-gray-900 text-white border-gray-900"
                             : "bg-white text-gray-700 border-gray-300 hover:bg-gray-200"
                         }`}
                       >
-                        {ind}
+                        All Industries
                       </button>
-                    ))}
+                      {allIndustries?.map((ind: any) => {
+                        // console.log(ind);
+                        return (
+                          <button
+                          key={ind.id}
+                          onClick={() => handleFilterChange("industry", ind?.id)}
+                          className={`px-3 py-1.5 text-sm rounded-lg border transition-colors ${
+                            filters.selectedIndustries.includes(ind?.id)
+                              ? "bg-gray-900 text-white border-gray-900"
+                              : "bg-white text-gray-700 border-gray-300 hover:bg-gray-200"
+                          }`}
+                        >
+                          {ind.name}
+                        </button>
+                        )
+                      })}
+                    </>
+                  )}
 
-                  {activeTab === "region" &&
-                    regions.map((reg) => (
+                  {activeTab === "region" && (
+                    <>
                       <button
-                        key={reg}
-                        onClick={() => handleFilterChange("region", reg)}
+                        onClick={() => setFilters((prev) => ({ ...prev, selectedRegions: "" }))}
                         className={`px-3 py-1.5 text-sm rounded-lg border transition-colors ${
-                          filters.selectedRegions.includes(reg)
+                          !filters.selectedRegions
                             ? "bg-gray-900 text-white border-gray-900"
-                            : "bg-gray-100 text-gray-700 border-gray-300 hover:bg-gray-200"
+                            : "bg-white text-gray-700 border-gray-300 hover:bg-gray-200"
                         }`}
                       >
-                        {reg}
+                        All Regions
                       </button>
-                    ))}
+                      {allRegions?.map((reg: any, idx: number) => (
+                        <button
+                          key={idx}
+                          onClick={() => handleFilterChange("region", reg.country)}
+                          className={`px-3 py-1.5 text-sm rounded-lg border transition-colors ${
+                            filters.selectedRegions === reg
+                              ? "bg-gray-900 text-white border-gray-900"
+                              : "bg-white text-gray-700 border-gray-300 hover:bg-gray-200"
+                          }`}
+                        >
+                          {reg.country}
+                        </button>
+                      ))}
+                    </>
+                  )}
 
-                  {activeTab === "employment" &&
-                    employmentTypes.map((type) => (
+                  {activeTab === "employment" && (
+                    <>
                       <button
-                        key={type}
-                        onClick={() => handleFilterChange("employment", type)}
+                        onClick={() => setFilters((prev) => ({ ...prev, selectedEmploymentTypes: "" }))}
                         className={`px-3 py-1.5 text-sm rounded-lg border transition-colors ${
-                          filters.selectedEmploymentTypes.includes(type)
+                          !filters.selectedEmploymentTypes
                             ? "bg-gray-900 text-white border-gray-900"
-                            : "bg-gray-100 text-gray-700 border-gray-300 hover:bg-gray-200"
+                            : "bg-white text-gray-700 border-gray-300 hover:bg-gray-200"
                         }`}
                       >
-                        {type}
+                        All Types
                       </button>
-                    ))}
+                      {employmentTypes.map((type) => (
+                        <button
+                          key={type}
+                          onClick={() => handleFilterChange("employment", type)}
+                          className={`px-3 py-1.5 text-sm rounded-lg border transition-colors ${
+                            filters.selectedEmploymentTypes === type
+                              ? "bg-gray-900 text-white border-gray-900"
+                              : "bg-white text-gray-700 border-gray-300 hover:bg-gray-200"
+                          }`}
+                        >
+                          {type}
+                        </button>
+                      ))}
+                    </>
+                  )}
                 </div>
 
                 {/* Action Buttons */}
@@ -255,7 +300,7 @@ export default function JobSearchPage() {
             )}
           </div>
 
-          {/* Decorative Image */}
+          {/* Image */}
           <div className="relative w-full max-w-sm h-[250px] lg:h-[300px]">
             <Image
               src={craneImg}
@@ -268,19 +313,21 @@ export default function JobSearchPage() {
         </div>
       </div>
 
-      {/* Results Section */}
+      {/* Results */}
       <div className="mx-auto px-4 py-8">
         <div className="flex justify-between items-center mb-6">
-          <p className="text-gray-600">{data?.count} jobs found</p>
+          <p className="text-gray-600">
+            {data?.data?.count !== undefined ? `${data?.data.count} jobs found` : "Loading..."}
+          </p>
           <ViewToggle viewMode={viewMode} onViewModeChange={setViewMode} />
         </div>
 
-        <JobList loading={isLoading} jobs={data?.data} viewMode={viewMode} />
+        <JobList loading={isLoading || filterDataLoading} jobs={data?.data?.data} viewMode={viewMode} />
 
         <Pagination
           currentPage={data?.meta?.page || 1}
           totalPages={data?.meta?.totalPages || 1}
-          onPageChange={setCurrentPage}
+          onPageChange={() => {}}
         />
       </div>
 
@@ -288,3 +335,5 @@ export default function JobSearchPage() {
     </div>
   );
 }
+
+export default JobSearchPage

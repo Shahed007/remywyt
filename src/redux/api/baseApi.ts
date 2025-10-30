@@ -9,10 +9,7 @@ import type {
 import { logout, setAccessToken } from "../features/auth";
 
 const baseQuery = fetchBaseQuery({
-  // baseUrl: "https://pamelam.code-commando.com/api",
-  // baseUrl: "https://htc-client-nine.vercel.app/api",
-  // baseUrl: "https://arcroofs.com/api/v1",
-  baseUrl: "http://localhost:3000/api",
+  baseUrl: "https://remywyt.smtsigma.com/api/v1",
   // prepareHeaders: (headers, { getState }) => {
   //   const token = (getState() as RootState).auth?.accessToken;
   //   if (token) {

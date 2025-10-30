@@ -3,6 +3,7 @@
 import { AdjustmentsHorizontalIcon } from "@heroicons/react/24/outline";
 
 interface SearchFormProps {
+
   searchTerm: string;
   location: string;
   onSearchChange: (value: string) => void;
@@ -13,6 +14,7 @@ interface SearchFormProps {
 }
 
 export function JobSearchForm({
+
   searchTerm,
   location,
   onSearchChange,

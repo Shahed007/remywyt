@@ -162,7 +162,7 @@ export default function Vacancies() {
   const { data, isLoading } = useGetVacanciesQuery({ params: [] });
   // console.log(data);
 
-  const vacancies = data?.data || [];
+  const vacancies = data?.data?.data || [];
 
   return (
     <section aria-labelledby="vacancies-heading" className="bg-white">

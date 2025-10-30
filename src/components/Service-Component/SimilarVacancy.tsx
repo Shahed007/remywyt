@@ -9,6 +9,7 @@ import VacancyCardSkeleton from "../card/VacancyCardSkeleton";
 // import logo1 from "../../../public/logo/Logo1.png";
 // import logo2 from "../../../public/logo/Logo2.png";
 // import logo3 from "../../../public/logo/Logo3.png";
+import { transformVacancy } from './../../utils/transformVacancy';
 
 export default function SimilarVacancy() {
   const { data, isLoading } = useGetVacanciesQuery({ params: [] });
@@ -22,8 +23,8 @@ export default function SimilarVacancy() {
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {data?.data.map((job: any) => (
-            <JobCard key={job.id} job={job} viewMode="grid" />
+          {data?.data?.data?.map((job: any) => (
+            <JobCard key={job.id} job={transformVacancy(job)} viewMode="grid" />
           ))}
         </div>
       )}
