@@ -1,6 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { useGetVacanciesQuery } from "@/redux/service/vacancies/vacanciesApi";
-import { JobCard } from "./JobCard";
 import VacancyCardSkeleton from "../card/VacancyCardSkeleton";
 // import type { Job } from "@/types/job";
 // import img1 from "../../../public/images/image (1).png";
@@ -10,6 +9,7 @@ import VacancyCardSkeleton from "../card/VacancyCardSkeleton";
 // import logo2 from "../../../public/logo/Logo2.png";
 // import logo3 from "../../../public/logo/Logo3.png";
 import { transformVacancy } from './../../utils/transformVacancy';
+import { VacancyCard } from "../Home/Vacancies";
 
 export default function SimilarVacancy() {
   const { data, isLoading } = useGetVacanciesQuery({ params: [] });
@@ -24,7 +24,7 @@ export default function SimilarVacancy() {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {data?.data?.data?.map((job: any) => (
-            <JobCard key={job.id} job={transformVacancy(job)} viewMode="grid" />
+            <VacancyCard key={job.id} vacancy={transformVacancy(job)} />
           ))}
         </div>
       )}
