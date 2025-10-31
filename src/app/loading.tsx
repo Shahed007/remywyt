@@ -8,7 +8,7 @@ import { LoadingOutlined } from '@ant-design/icons';
 
 export default function Loading() {
   // Customize the icon with size and style
-  const antIcon = <LoadingOutlined style={{ fontSize: 48, color: '#027a48' }} spin />;
+  const antIcon = <LoadingOutlined style={{ fontSize: 48, color: '#FFB702' }} spin />;
 
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-emerald-50">

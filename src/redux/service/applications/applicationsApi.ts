@@ -31,13 +31,16 @@ const applicationsApi = baseApi.injectEndpoints({
       providesTags: ["applications"],
     }),
     createApplication: build.mutation<any, any>({
-      query: (data) => ({
+      query: (formData) => ({
         url: "/applications",
         method: "POST",
-        body: data,
+        body: formData,
       }),
       invalidatesTags: ["applications"],
     }),
+
+
+
     deleteApplication: build.mutation<any, string>({
       query: (id) => ({
         url: `/applications/${id}`,

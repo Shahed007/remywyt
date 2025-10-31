@@ -48,13 +48,17 @@ import { useGetSearchVacanciesQuery, useGetTheFilterVacanciesQuery } from "@/red
   }, []);
 
   // API query — send filters directly; no client-side filtering
-  const { data, isLoading } = useGetSearchVacanciesQuery({
-    query: searchTerm,
-    city: location,
-    idustryIds: filters.selectedIndustries.length > 0 ? filters.selectedIndustries : undefined,
-    region: filters.selectedRegions.toLowerCase() || undefined, // single string
-    employmentType: filters.selectedEmploymentTypes || undefined,
-  });
+const { data, isLoading } = useGetSearchVacanciesQuery({
+  query: searchTerm,
+  city: location,
+ industryIds:
+  filters.selectedIndustries.length > 0
+    ? filters.selectedIndustries.join(",")
+    : undefined,
+
+  region: filters.selectedRegions.toLowerCase() || undefined, // single string
+  employmentType: filters.selectedEmploymentTypes || undefined,
+});
 
   const filterPanelRef = useRef<HTMLDivElement>(null);
 
