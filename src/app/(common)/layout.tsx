@@ -4,7 +4,7 @@ import Navbar from "@/components/shared/Navbar/Navbar";
 import { NextUiProvider } from "@/lib/providers/NextUIProvider";
 import ReduxProvider from "@/redux/ReduxProvider";
 import "../globals.css";
-import { Toaster } from "sonner";
+
 
 import { Chakra_Petch } from "next/font/google";
 
@@ -31,7 +31,7 @@ export default function RootLayout({
               <Footer />
             </div>
             {/* <ScrollToTopButton /> */}
-            <Toaster />
+
           </>
         </ReduxProvider>
       </NextUiProvider>

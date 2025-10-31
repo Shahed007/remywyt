@@ -36,12 +36,12 @@ export default function JobDetails({
           {location && (
             <li className="flex items-center gap-2">
               <span className="w-2 h-2 bg-gray-400 rounded-full"></span>
-              {location.city}, {location.country}
+              {location.city}, {location?.country}
             </li>
           )}
           <li className="flex items-center gap-2">
             <span className="w-2 h-2 bg-gray-400 rounded-full"></span>
-            {workingHours.from} – {workingHours.to} uur/week
+            {workingHours.from} – {workingHours?.to} uur/week
             {employmentType && (
               <span className="bg-yellow-100 text-yellow-700 text-xs font-medium px-2 py-0.5 rounded ml-2">
                 {employmentType}
@@ -50,19 +50,19 @@ export default function JobDetails({
           </li>
           <li className="flex items-center gap-2">
             <span className="w-2 h-2 bg-gray-400 rounded-full"></span>
-            {salary.currency} {salary.from} – {salary.to} / {salary.period}
+            {salary?.currency} {salary?.from} – {salary?.to} / {salary?.period}
           </li>
         </ul>
 
         <div className="mt-4 text-sm text-gray-800 space-y-1">
           <p>
-            <span className="font-medium">Opleidingsniveau:</span> {educationLevel.name}
+            <span className="font-medium">Opleidingsniveau:</span> {educationLevel?.name}
           </p>
           <p>
-            <span className="font-medium">Seniority:</span> {seniority.name}
+            <span className="font-medium">Seniority:</span> {seniority?.name}
           </p>
           <p>
-            <span className="font-medium">Functiecategorie:</span> {jobCategory.name}
+            <span className="font-medium">Functiecategorie:</span> {jobCategory?.name}
           </p>
           <p>
             <span className="font-medium">Aantal sollicitaties:</span> {applicationsCount}
@@ -97,17 +97,17 @@ export default function JobDetails({
           <p className="text-gray-700 text-sm mb-4">
             Heb je vragen over deze vacature? Neem gerust contact op met:
           </p>
-          <p className="font-bold mb-4">{user.firstName} {user.lastName}</p>
+          <p className="font-bold mb-4">{user?.firstName} {user?.lastName}</p>
 
           <div className="space-y-2 text-sm text-gray-800">
-            {user.phone && (
+            {user?.phone && (
               <div className="flex items-center gap-2">
-                <span className="text-gray-500">WHATSAPP</span> {user.phone}
+                <span className="text-gray-500">WHATSAPP</span> {user?.phone}
               </div>
             )}
-            {user.email && (
+            {user?.email && (
               <div className="flex items-center gap-2">
-                <span className="text-gray-500">EMAIL</span> {user.email}
+                <span className="text-gray-500">EMAIL</span> {user?.email}
               </div>
             )}
           </div>

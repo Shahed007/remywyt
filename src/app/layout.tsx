@@ -47,7 +47,7 @@ export default function RootLayout({
                 {children}
               </div>
               {/* <ScrollToTopButton /> */}
-              <Toaster />
+              <Toaster  richColors position="top-right" />
             </>
           </ReduxProvider>
         </NextUiProvider>
