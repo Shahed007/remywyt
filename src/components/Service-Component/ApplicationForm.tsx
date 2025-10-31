@@ -1,11 +1,20 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-"use client";
+'use client';
 
-import { useRef, useState } from "react";
+import { useRef, useState } from 'react';
+import { Button, message } from 'antd';
+import { toast } from 'sonner';
+import { useCreateApplicationMutation } from '@/redux/service/applications/applicationsApi';
 
-import { Button, message } from "antd"; // Optional: better UX than plain button
-import { useCreateApplicationMutation } from "@/redux/service/applications/applicationsApi";
-import { toast } from "sonner";
+// Define form data type
+interface ApplicationFormData {
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone: string;
+  motivation: string;
+  privacyChecked: boolean;
+}
 
 interface ApplicationFormProps {
   vacancyId: string;
@@ -13,14 +22,14 @@ interface ApplicationFormProps {
 
 const ApplicationForm: React.FC<ApplicationFormProps> = ({ vacancyId }) => {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
-  const [fileName, setFileName] = useState("");
-  const [resumeFile, setResumeFile] = useState<File | null>(null); // Track file object
-  const [formData, setFormData] = useState({
-    firstName: "",
-    lastName: "",
-    email: "",
-    phone: "",
-    motivation: "",
+  const [fileName, setFileName] = useState('');
+  const [resumeFile, setResumeFile] = useState<File | null>(null);
+  const [formData, setFormData] = useState<ApplicationFormData>({
+    firstName: '',
+    lastName: '',
+    email: '',
+    phone: '',
+    motivation: '',
     privacyChecked: false,
   });
 
@@ -34,7 +43,7 @@ const ApplicationForm: React.FC<ApplicationFormProps> = ({ vacancyId }) => {
     if (e.target.files && e.target.files.length > 0) {
       const file = e.target.files[0];
       setFileName(file.name);
-      setResumeFile(file); // Store file for submission
+      setResumeFile(file);
     }
   };
 
@@ -42,12 +51,12 @@ const ApplicationForm: React.FC<ApplicationFormProps> = ({ vacancyId }) => {
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
     const target = e.target;
+    const value = target.type === 'checkbox' ? (target as HTMLInputElement).checked : target.value;
+    const name = target.name;
+
     setFormData((prev) => ({
       ...prev,
-      [target.name]:
-        target.type === "checkbox"
-          ? (target as HTMLInputElement).checked
-          : target.value,
+      [name]: value,
     }));
   };
 
@@ -55,65 +64,71 @@ const ApplicationForm: React.FC<ApplicationFormProps> = ({ vacancyId }) => {
     e.preventDefault();
 
     // Validation
-    if (
-      !formData.firstName ||
-      !formData.lastName ||
-      !formData.email ||
-      !formData.motivation
-    ) {
-      message.error("Please fill in all required fields.");
+    if (!formData.firstName.trim()) {
+      message.error('Please enter your first name.');
       return;
     }
-
+    if (!formData.lastName.trim()) {
+      message.error('Please enter your last name.');
+      return;
+    }
+    if (!formData.email.trim() || !/\S+@\S+\.\S+/.test(formData.email)) {
+      message.error('Please enter a valid email address.');
+      return;
+    }
+    if (!formData.motivation.trim()) {
+      message.error('Motivation is required.');
+      return;
+    }
     if (!resumeFile) {
-      message.error("Please upload your CV.");
+      message.error('Please upload your CV.');
       return;
     }
-
     if (!formData.privacyChecked) {
-      message.warning("You must agree to the Privacy Policy.");
+      message.warning('You must agree to the Privacy Policy.');
       return;
     }
 
     // Prepare payload
     const applicationData = {
-      firstName: formData.firstName,
-      lastName: formData.lastName,
-      email: formData.email,
-      phone: formData.phone,
-      motivation: formData.motivation,
+      firstName: formData.firstName.trim(),
+      lastName: formData.lastName.trim(),
+      email: formData.email.trim(),
+      phone: formData.phone.trim(),
+      motivation: formData.motivation.trim(),
     };
 
     try {
-      const res = await createApplication({
+      const result = await createApplication({
         id: vacancyId,
         resume: resumeFile,
         data: applicationData,
       }).unwrap();
-      if (res?.success) {
-        toast.success(res?.message || "Application submitted successfully.");
+
+      if (result.success) {
+        toast.success(result.message || 'Application submitted successfully!');
+        
+        // Reset form
+        setFormData({
+          firstName: '',
+          lastName: '',
+          email: '',
+          phone: '',
+          motivation: '',
+          privacyChecked: false,
+        });
+        setFileName('');
+        if (fileInputRef.current) fileInputRef.current.value = '';
+        setResumeFile(null);
       } else {
-        toast.error(
-          res?.message || "Failed to submit application. Please try again."
-        );
+        toast.error(result.message || 'Failed to submit application. Please try again.');
       }
-      // Reset form
-      setFormData({
-        firstName: "",
-        lastName: "",
-        email: "",
-        phone: "",
-        motivation: "",
-        privacyChecked: false,
-      });
-      setFileName("");
-      if (fileInputRef.current) fileInputRef.current.value = "";
-      setResumeFile(null);
     } catch (error: any) {
       const errorMsg =
         error?.data?.message ||
-        "Failed to submit application. Please try again.";
-      message.error(errorMsg);
+        error?.message ||
+        'Something went wrong. Please check your network and try again.';
+      toast.error(errorMsg);
     }
   };
 
@@ -121,17 +136,18 @@ const ApplicationForm: React.FC<ApplicationFormProps> = ({ vacancyId }) => {
     <div className="max-w-2xl mx-auto bg-white rounded-xl p-6 shadow-sm border border-gray-100">
       <h2 className="text-xl font-bold mb-2">Solliciteer nu!</h2>
       <p className="text-gray-600 text-sm mb-6">
-        Vacatures zoals Responsable Commercial Automobile worden doorgaans erg
-        snel ingevuld. Wees er snel bij en vergroot jouw kans op deze baan!
+        Vacatures zoals Responsable Commercial Automobile worden doorgaans erg snel ingevuld.
+        Wees er snel bij en vergroot jouw kans op deze baan!
       </p>
 
       <form className="space-y-5" onSubmit={handleSubmit}>
         {/* First Name */}
         <div>
-          <label className="block text-xs font-semibold text-gray-700 mb-1">
+          <label htmlFor="firstName" className="block text-xs font-semibold text-gray-700 mb-1">
             FIRST NAME*
           </label>
           <input
+            id="firstName"
             type="text"
             name="firstName"
             value={formData.firstName}
@@ -143,10 +159,11 @@ const ApplicationForm: React.FC<ApplicationFormProps> = ({ vacancyId }) => {
 
         {/* Last Name */}
         <div>
-          <label className="block text-xs font-semibold text-gray-700 mb-1">
+          <label htmlFor="lastName" className="block text-xs font-semibold text-gray-700 mb-1">
             LAST NAME*
           </label>
           <input
+            id="lastName"
             type="text"
             name="lastName"
             value={formData.lastName}
@@ -158,10 +175,11 @@ const ApplicationForm: React.FC<ApplicationFormProps> = ({ vacancyId }) => {
 
         {/* Email */}
         <div>
-          <label className="block text-xs font-semibold text-gray-700 mb-1">
+          <label htmlFor="email" className="block text-xs font-semibold text-gray-700 mb-1">
             EMAIL ADDRESS*
           </label>
           <input
+            id="email"
             type="email"
             name="email"
             value={formData.email}
@@ -173,11 +191,12 @@ const ApplicationForm: React.FC<ApplicationFormProps> = ({ vacancyId }) => {
 
         {/* Phone */}
         <div>
-          <label className="block text-xs font-semibold text-gray-700 mb-1">
+          <label htmlFor="phone" className="block text-xs font-semibold text-gray-700 mb-1">
             PHONE NUMBER
           </label>
           <input
-            type="text"
+            id="phone"
+            type="tel"
             name="phone"
             value={formData.phone}
             onChange={handleInputChange}
@@ -188,10 +207,11 @@ const ApplicationForm: React.FC<ApplicationFormProps> = ({ vacancyId }) => {
 
         {/* Motivation */}
         <div>
-          <label className="block text-xs font-semibold text-gray-700 mb-1">
+          <label htmlFor="motivation" className="block text-xs font-semibold text-gray-700 mb-1">
             MOTIVATION*
           </label>
           <textarea
+            id="motivation"
             name="motivation"
             value={formData.motivation}
             onChange={handleInputChange}
@@ -208,9 +228,12 @@ const ApplicationForm: React.FC<ApplicationFormProps> = ({ vacancyId }) => {
           </label>
           <div
             onClick={handleFileClick}
-            className="border-2 border-dashed border-gray-300 rounded-lg p-4 text-center text-sm text-gray-500 cursor-pointer hover:border-yellow-400 transition"
+            role="button"
+            tabIndex={0}
+            aria-label="Upload CV"
+            className="border-2 border-dashed border-gray-300 rounded-lg p-4 text-center text-sm text-gray-500 cursor-pointer hover:border-yellow-400 transition-colors"
           >
-            {fileName || "Klik om te uploaden of sleep je CV hierheen"}
+            {fileName || 'Klik om te uploaden of sleep je CV hierheen'}
           </div>
           <input
             type="file"
@@ -218,6 +241,7 @@ const ApplicationForm: React.FC<ApplicationFormProps> = ({ vacancyId }) => {
             onChange={handleFileChange}
             accept=".pdf,.doc,.docx"
             className="hidden"
+            aria-hidden="true"
           />
         </div>
 
@@ -226,22 +250,22 @@ const ApplicationForm: React.FC<ApplicationFormProps> = ({ vacancyId }) => {
           <input
             type="checkbox"
             name="privacyChecked"
+            id="privacyCheck"
             checked={formData.privacyChecked}
             onChange={handleInputChange}
-            id="privacyCheck"
-            className="mt-1 h-4 w-4 border-gray-300 rounded focus:ring-yellow-400"
+            className="mt-1 h-4 w-4 rounded border-gray-300 focus:ring-yellow-400"
           />
-          <label htmlFor="privacyCheck" className="text-xs text-gray-600">
-            Ik ga akkoord met de{" "}
-            <a
-              href="/privacy"
-              target="_blank"
-              className="text-yellow-500 underline"
+          <label htmlFor="privacyCheck" className="text-xs text-gray-600 leading-relaxed">
+            Ik ga akkoord met de{' '}
+            <h1
+              // href="/privacy"
+              // target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-yellow-600 underline hover:text-yellow-700"
             >
               Privacyverklaring
-            </a>{" "}
-            en geef toestemming om mijn persoonsgegevens te verwerken en op te
-            slaan.
+            </h1>{' '}
+            en geef toestemming om mijn persoonsgegevens te verwerken en op te slaan.
           </label>
         </div>
 
@@ -251,9 +275,9 @@ const ApplicationForm: React.FC<ApplicationFormProps> = ({ vacancyId }) => {
           htmlType="submit"
           loading={isLoading}
           disabled={isLoading}
-          className="bg-yellow-400 hover:bg-yellow-500 text-black font-semibold px-5 py-2 rounded text-sm min-h-10"
+          className="bg-yellow-400 hover:bg-yellow-500 text-black font-semibold px-5 py-2 rounded text-sm min-h-10 w-full sm:w-auto"
         >
-          SEND MESSAGE
+          SEND APPLICATION
         </Button>
       </form>
     </div>
