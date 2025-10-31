@@ -9,8 +9,8 @@ import type {
 import { logout, setAccessToken } from "../features/auth";
 
 const baseQuery = fetchBaseQuery({
-  // baseUrl: "https://remywyt.smtsigma.com/api/v1",
-    baseUrl: "http://10.0.30.49:4000/api/v1",
+  baseUrl: "https://remywyt.smtsigma.com/api/v1",
+    // baseUrl: "http://10.0.30.49:4000/api/v1",
   // prepareHeaders: (headers, { getState }) => {
   //   const token = (getState() as RootState).auth?.accessToken;
   //   if (token) {
