@@ -25,7 +25,7 @@ const jobSeekers = [
 
 const company = [
   { label: "About us", href: "/about" },
-  { label: "Contact", href: "/contact" },
+  { label: "Contact", href: "/contact-us" },
 ];
 
 export default function Footer() {
