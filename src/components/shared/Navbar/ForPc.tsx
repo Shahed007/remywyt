@@ -81,7 +81,7 @@ export default function Navbar() {
                     color: "#0f0f0f",
                   }}
                 >
-                  <Link href="/contact" className="text-[inherit]">
+                  <Link href="/contact-us" className="text-[inherit]">
                     Contact Us
                   </Link>
                 </Button>
@@ -144,7 +144,7 @@ export default function Navbar() {
             }}
             onClick={() => setOpen(false)}
           >
-            <Link href="/contact" className="text-[inherit]">
+            <Link href="/contact-us" className="text-[inherit]">
               Contact Us
             </Link>
           </Button>

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import React from "react";
 
 export default function ServiceSection() {
@@ -38,9 +39,9 @@ export default function ServiceSection() {
               <button className="bg-yellow-400 hover:bg-yellow-500 text-black font-semibold px-8 py-3 rounded-md">
                 VIEW OUR SERVICES
               </button>
-              <button className="border-gray-400  bg-[rgba(255,255,255,0.1)] text-white hover:bg-white hover:text-gray-900 px-8 py-3 rounded-md ">
+              <Link href="/contact-us" className="border-gray-400  bg-[rgba(255,255,255,0.1)] text-white hover:bg-white hover:text-gray-900 px-8 py-3 rounded-md ">
                 CONTACT US
-              </button>
+              </Link>
             </div>
           </div>
 

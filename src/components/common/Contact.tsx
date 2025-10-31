@@ -1,17 +1,23 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
 import type React from "react";
-
 import { useState } from "react";
+
 import { FaPhone } from "react-icons/fa6";
 import { IoMdMail } from "react-icons/io";
 import { IoLocationSharp } from "react-icons/io5";
-
 import Image from "next/image";
-import flag from "@/assets/contact/Call Us.png";
 import Link from "next/link";
 
+import flag from "@/assets/contact/Call Us.png";
+
+import { useCreateContactMutation } from "@/redux/service/contact-us/contactApi";
+import Swal from "sweetalert2";
+
 export default function ContactPage() {
+  const [createContact, { isLoading }] = useCreateContactMutation();
+
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -27,21 +33,63 @@ export default function ContactPage() {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log("Form submitted:", formData);
+
+    try {
+      const payload = {
+        name: formData.name,
+        email: formData.email,
+        phone: formData.phoneNumber,
+        company: formData.company,
+        message: formData.message,
+      };
+
+      const res = await createContact(payload).unwrap();
+
+      if (res?.success) {
+        Swal.fire({
+          icon: "success",
+          title: "Message Sent!",
+          text: res.message || "Your message has been sent successfully.",
+          confirmButtonColor: "#facc15",
+        });
+
+        setFormData({
+          name: "",
+          email: "",
+          phoneNumber: "",
+          company: "",
+          message: "",
+        });
+      } else {
+        Swal.fire({
+          icon: "error",
+          title: "Failed",
+          text: res.message || "Something went wrong. Please try again.",
+        });
+      }
+    } catch (err: any) {
+      Swal.fire({
+        icon: "error",
+        title: "Error",
+        text:
+          err?.data?.message ||
+          err?.error ||
+          "An error occurred. Please try again.",
+      });
+    }
   };
 
   return (
-    <div className="bg-[#E7E5E4]  mx-auto md:mb-20 mb-10 ">
-      <main className="  bg-[#f7f7f7] py-10 md:py-20 ">
+    <div className="bg-[#E7E5E4] mx-auto md:mb-20 mb-10">
+      <main className="bg-[#f7f7f7] py-10 md:py-20">
         <div className="max-w-6xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-36 items-start">
-            {/* Left Side - Header and Contact Info */}
-            <div className="space-y-8 border-x-1 border-b-1 ">
-              {/* Header Section */}
-              <div className=" border-b-1 py-24 px-10">
-                <h1 className="text-4xl lg:text-5xl  font-bold text-gray-900 mb-6">
+            {/* Left Side */}
+            <div className="space-y-8 border-x-1 border-b-1">
+              <div className="border-b-1 py-24 px-10">
+                <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-6">
                   Let&rsquo;s get in <br /> touch
                 </h1>
                 <p className="text-gray-600 text-lg leading-relaxed">
@@ -51,17 +99,11 @@ export default function ContactPage() {
                 </p>
               </div>
 
-              {/* Contact Information */}
+              {/* Contact Info */}
               <div className="space-y-4 flex justify-between px-5 pb-3">
                 <div className="flex items-center gap-3">
                   <div className="relative h-[20px] w-[20px] bg-[#f7eac6]">
-                    <Image
-                      src={flag}
-                      alt="Industrial worker in safety gear working on equipment"
-                      fill
-                      className="object-cover"
-                      priority
-                    />
+                    <Image src={flag} alt="flag" fill className="object-cover" />
                   </div>
 
                   <span className="text-sm text-gray-600 font-medium">
@@ -69,9 +111,9 @@ export default function ContactPage() {
                   </span>
                 </div>
                 <div>
-                  <div className="flex items-center gap-3 ">
+                  <div className="flex items-center gap-3">
                     <FaPhone className="w-4 h-4 text-gray-600" />
-                    <Link href={""}>
+                    <Link href="#">
                       <span className="text-sm text-gray-600">
                         +31 10 421 52 55
                       </span>
@@ -80,9 +122,9 @@ export default function ContactPage() {
 
                   <div className="flex items-center gap-3 mt-2">
                     <IoMdMail className="w-4 h-4 text-gray-600" />
-                    <Link href={""}>
+                    <Link href="#">
                       <span className="text-sm text-gray-600">
-                     info@htctechniek.com
+                        info@htctechniek.com
                       </span>
                     </Link>
                   </div>
@@ -99,42 +141,42 @@ export default function ContactPage() {
               </div>
             </div>
 
-            {/* Right Side - Contact Form */}
-            <div className=" px-2 py-5 rounded-lg shadow-sm ">
+            {/* Right Side - Form */}
+            <div className="px-2 py-5 rounded-lg shadow-sm">
               <form onSubmit={handleSubmit} className="space-y-6 p-5 bg-white">
-                {/* Name Field */}
+                {/* Name */}
                 <div>
                   <label className="block text-sm font-semibold text-gray-700 mb-2">
-                    NAME <span className="text-[#f24f46]">*</span>
+                    NAME <span className="text-red-500">*</span>
                   </label>
                   <input
                     type="text"
                     name="name"
                     value={formData.name}
                     onChange={handleInputChange}
-                    placeholder="e.g. James Torn"
-                    className="w-full px-4 py-3 text-[#D7D3D0] border-b border-gray-200   outline-none"
                     required
+                    placeholder="e.g. James Torn"
+                    className="w-full px-4 py-3 border-b border-gray-200 outline-none"
                   />
                 </div>
 
-                {/* Email Field */}
+                {/* Email */}
                 <div>
                   <label className="block text-sm font-semibold text-gray-700 mb-2">
-                    Email<span className="text-[#f24f46]"> *</span>
+                    Email <span className="text-red-500">*</span>
                   </label>
                   <input
                     type="email"
                     name="email"
                     value={formData.email}
                     onChange={handleInputChange}
-                    placeholder="e.g. jamestorn@htctechniek.com"
-                    className="w-full px-4 py-3 border-b border-gray-200   outline-none"
                     required
+                    placeholder="e.g. example@email.com"
+                    className="w-full px-4 py-3 border-b border-gray-200 outline-none"
                   />
                 </div>
 
-                {/* Phone Number Field */}
+                {/* Phone */}
                 <div>
                   <label className="block text-sm font-semibold text-gray-700 mb-2">
                     PHONE NUMBER
@@ -145,11 +187,11 @@ export default function ContactPage() {
                     value={formData.phoneNumber}
                     onChange={handleInputChange}
                     placeholder="e.g. 123-456-789"
-                    className="w-full px-4 py-3 border-b border-gray-200    outline-none"
+                    className="w-full px-4 py-3 border-b border-gray-200 outline-none"
                   />
                 </div>
 
-                {/* Company Field */}
+                {/* Company */}
                 <div>
                   <label className="block text-sm font-semibold text-gray-700 mb-2">
                     COMPANY
@@ -160,33 +202,34 @@ export default function ContactPage() {
                     value={formData.company}
                     onChange={handleInputChange}
                     placeholder="e.g. HTC Techniek"
-                    className="w-full px-4 py-3 border-b border-gray-200    outline-none"
+                    className="w-full px-4 py-3 border-b border-gray-200 outline-none"
                   />
                 </div>
 
-                {/* Message Field */}
+                {/* Message */}
                 <div>
                   <label className="block text-sm font-semibold text-gray-700 mb-2">
-                    MESSAGE*
+                    MESSAGE *
                   </label>
                   <textarea
                     name="message"
                     rows={4}
                     value={formData.message}
                     onChange={handleInputChange}
-                    placeholder="Type your message here"
-                    className="w-full px-4 py-3 border-b border-gray-200   outline-none"
                     required
+                    placeholder="Type your message here"
+                    className="w-full px-4 py-3 border-b border-gray-200 outline-none"
                   />
                 </div>
 
-                {/* Submit Button */}
+                {/* Submit */}
                 <div className="flex justify-end">
                   <button
                     type="submit"
-                    className="bg-yellow-400 hover:bg-yellow-500 text-black font-semibold py-2 px-6 rounded-md transition-colors duration-200"
+                    disabled={isLoading}
+                    className="bg-yellow-400 hover:bg-yellow-500 text-black font-semibold py-2 px-6 rounded-md transition-colors duration-200 disabled:opacity-60"
                   >
-                    SEND MESSAGE
+                    {isLoading ? "Sending..." : "SEND MESSAGE"}
                   </button>
                 </div>
               </form>

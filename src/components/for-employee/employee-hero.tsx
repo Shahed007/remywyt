@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import bgImage from "@/assets/home/employee-hero.png";
+import Link from "next/link";
 
 export default function Home2() {
   return (
@@ -36,9 +37,9 @@ function HeroSection() {
           </p>
 
           {/* CTA Button */}
-          <button className="bg-yellow-500 hover:bg-yellow-600 text-black font-semibold py-3 px-6 w-fit rounded-md transition duration-300 uppercase tracking-wide text-sm shadow-sm hover:shadow">
+          <Link href="/contact-us" className="bg-yellow-500 hover:bg-yellow-600 text-black font-semibold py-3 px-6 w-fit rounded-md transition duration-300 uppercase tracking-wide text-sm shadow-sm hover:shadow">
             Contact Us
-          </button>
+          </Link>
         </div>
 
         {/* Right Image */}

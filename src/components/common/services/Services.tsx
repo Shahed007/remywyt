@@ -7,6 +7,7 @@ import TrustedBy from "../about-us/TrustedBy";
 import { RiGlobalLine } from "react-icons/ri";
 import { FaRegUser } from "react-icons/fa";
 import { LuFileCheck } from "react-icons/lu";
+import Link from "next/link";
 
 function Services() {
   const services = [
@@ -97,9 +98,9 @@ function Services() {
                     {service.description}
                   </p>
 
-                  <button className="mt-2 inline-block rounded-md bg-yellow-400 text-black text-xs font-semibold px-4 py-2 uppercase tracking-wide hover:bg-yellow-500 hover:underline transition-all duration-200">
+                  <Link href="/contact-us" className="mt-2 inline-block rounded-md bg-yellow-400 text-black text-xs font-semibold px-4 py-2 uppercase tracking-wide hover:bg-yellow-500 hover:underline transition-all duration-200">
                     CONTACT US
-                  </button>
+                  </Link>
                 </div>
               ))}
             </div>

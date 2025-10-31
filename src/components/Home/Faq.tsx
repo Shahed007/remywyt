@@ -106,7 +106,7 @@ export default function Faq() {
           </h1>
 
           <Link
-            href="#apply"
+            href="/contact-us"
             className="inline-flex items-center rounded-md bg-[#F5C518] px-4 py-2 text-sm font-semibold text-black shadow-sm ring-1 ring-inset ring-black/5 hover:bg-[#e6b600] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/60"
           >
             Contact Us
