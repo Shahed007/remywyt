@@ -5,45 +5,41 @@ import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 
 import { FilterState, ViewMode, FilterTab } from "@/types/job";
-
 import { getFilterTitle, hasActiveFilters } from "@/utils/filterHelpers";
 import { JobList } from "@/components/Service-Component/JobList";
 import { ViewToggle } from "@/components/Service-Component/ViewToggle";
 import { Pagination } from "@/components/Service-Component/Pagination";
 import { JobSearchForm } from "@/components/Service-Component/SearchForm";
-
 import craneImg from "@/assets/Crane.png";
 import ServiceSection from "@/components/Home/ServiceSection";
-import { useGetSearchVacanciesQuery, useGetTheFilterVacanciesQuery } from "@/redux/service/vacancies/vacanciesApi";
+import {
+  useGetSearchVacanciesQuery,
+  useGetTheFilterVacanciesQuery,
+} from "@/redux/service/vacancies/vacanciesApi";
 
- function JobSearchPage() {
+function JobSearchPage() {
   const [searchTerm, setSearchTerm] = useState("");
   const [location, setLocation] = useState("");
   const [showFilters, setShowFilters] = useState(false);
   const [activeTab, setActiveTab] = useState<FilterTab>("industry");
   const [viewMode, setViewMode] = useState<ViewMode>("grid");
-  const {data: filterData, isLoading: filterDataLoading} = useGetTheFilterVacanciesQuery(undefined)
+  const { data: filterData, isLoading: filterDataLoading } =
+    useGetTheFilterVacanciesQuery(undefined);
+
+  const allIndustries = filterData?.data?.industries;
+  const allRegions = filterData?.data?.regions;
+console.log(allIndustries,"All Industries");
 
 
-
-
-
-
-  const allIndustries = filterData?.data?.industries
-  const allRegions = filterData?.data?.regions
-  console.log(allRegions);
-
-// Netherlands,Belgium, Germany, France, Italy, Spain, Poland, Czech Republic, Austria, Switzerland
+  
 
   const [filters, setFilters] = useState<FilterState>({
     selectedIndustries: [], // array of strings (multi)
-    selectedRegions: "",    // single string (not array!)
+    selectedRegions: "", // single string (not array!)
     selectedEmploymentTypes: "", // single string
   });
 
   // console.log(filters.selectedIndustries[0]);
-
-
 
   // Sync URL search params on mount
   useEffect(() => {
@@ -55,20 +51,20 @@ import { useGetSearchVacanciesQuery, useGetTheFilterVacanciesQuery } from "@/red
   }, []);
 
   // API query — send filters directly; no client-side filtering
-const { data, isLoading } = useGetSearchVacanciesQuery({
+ const { data, isLoading } = useGetSearchVacanciesQuery({
   query: searchTerm,
   city: location,
- industryIds:
-  filters.selectedIndustries.length > 0
-    ? filters.selectedIndustries.join(",")
-    : undefined,
+  industryIds:
+    filters.selectedIndustries.length > 0
+      ? `[${filters.selectedIndustries.map(id => String(id)).join(',')}]` // → "[1,2]"
+      : undefined,
 
-  region: filters.selectedRegions.toLowerCase() || undefined, // single string
+  region: filters.selectedRegions.toLowerCase() || undefined,
   employmentType: filters.selectedEmploymentTypes || undefined,
 });
 
   const filterPanelRef = useRef<HTMLDivElement>(null);
-
+// dfa
   const handleFilterChange = (
     type: "industry" | "region" | "employment",
     value: string
@@ -152,7 +148,6 @@ const { data, isLoading } = useGetSearchVacanciesQuery({
             </p>
 
             <JobSearchForm
-           
               searchTerm={searchTerm}
               location={location}
               onSearchChange={setSearchTerm}
@@ -185,7 +180,7 @@ const { data, isLoading } = useGetSearchVacanciesQuery({
                     className={`flex-1 py-2 px-4 text-sm font-medium text-center ${
                       activeTab === "region"
                         ? "border-b-2 border-gray-900 text-gray-900"
-                         : "text-gray-500 hover:text-gray-700"
+                        : "text-gray-500 hover:text-gray-700"
                     }`}
                   >
                     Region
@@ -207,7 +202,12 @@ const { data, isLoading } = useGetSearchVacanciesQuery({
                   {activeTab === "industry" && (
                     <>
                       <button
-                        onClick={() => setFilters((prev) => ({ ...prev, selectedIndustries: [] }))}
+                        onClick={() =>
+                          setFilters((prev) => ({
+                            ...prev,
+                            selectedIndustries: [],
+                          }))
+                        }
                         className={`px-3 py-1.5 text-sm rounded-lg border transition-colors ${
                           filters.selectedIndustries.length === 0
                             ? "bg-gray-900 text-white border-gray-900"
@@ -220,17 +220,19 @@ const { data, isLoading } = useGetSearchVacanciesQuery({
                         // console.log(ind);
                         return (
                           <button
-                          key={ind.id}
-                          onClick={() => handleFilterChange("industry", ind?.id)}
-                          className={`px-3 py-1.5 text-sm rounded-lg border transition-colors ${
-                            filters.selectedIndustries.includes(ind?.id)
-                              ? "bg-gray-900 text-white border-gray-900"
-                              : "bg-white text-gray-700 border-gray-300 hover:bg-gray-200"
-                          }`}
-                        >
-                          {ind.name}
-                        </button>
-                        )
+                            key={ind.id}
+                            onClick={() =>
+                              handleFilterChange("industry", ind?.id)
+                            }
+                            className={`px-3 py-1.5 text-sm rounded-lg border transition-colors ${
+                              filters.selectedIndustries.includes(ind?.id)
+                                ? "bg-gray-900 text-white border-gray-900"
+                                : "bg-white text-gray-700 border-gray-300 hover:bg-gray-200"
+                            }`}
+                          >
+                            {ind.name}
+                          </button>
+                        );
                       })}
                     </>
                   )}
@@ -238,7 +240,12 @@ const { data, isLoading } = useGetSearchVacanciesQuery({
                   {activeTab === "region" && (
                     <>
                       <button
-                        onClick={() => setFilters((prev) => ({ ...prev, selectedRegions: "" }))}
+                        onClick={() =>
+                          setFilters((prev) => ({
+                            ...prev,
+                            selectedRegions: "",
+                          }))
+                        }
                         className={`px-3 py-1.5 text-sm rounded-lg border transition-colors ${
                           !filters.selectedRegions
                             ? "bg-gray-900 text-white border-gray-900"
@@ -247,26 +254,31 @@ const { data, isLoading } = useGetSearchVacanciesQuery({
                       >
                         All Regions
                       </button>
-      {allRegions?.map((region: string, idx: number) => (
-  <button
-    key={idx}
-    onClick={() => handleFilterChange("region", region)}
-    className={`px-3 py-1.5 text-sm rounded-lg border transition-colors ${
-      filters.selectedRegions === region
-        ? "bg-gray-900 text-white border-gray-900"
-        : "bg-white text-gray-700 border-gray-300 hover:bg-gray-200"
-    }`}
-  >
-    {region}
-  </button>
-))}
+                      {allRegions?.map((region: string, idx: number) => (
+                        <button
+                          key={idx}
+                          onClick={() => handleFilterChange("region", region)}
+                          className={`px-3 py-1.5 text-sm rounded-lg border transition-colors ${
+                            filters.selectedRegions === region
+                              ? "bg-gray-900 text-white border-gray-900"
+                              : "bg-white text-gray-700 border-gray-300 hover:bg-gray-200"
+                          }`}
+                        >
+                          {region}
+                        </button>
+                      ))}
                     </>
                   )}
 
                   {activeTab === "employment" && (
                     <>
                       <button
-                        onClick={() => setFilters((prev) => ({ ...prev, selectedEmploymentTypes: "" }))}
+                        onClick={() =>
+                          setFilters((prev) => ({
+                            ...prev,
+                            selectedEmploymentTypes: "",
+                          }))
+                        }
                         className={`px-3 py-1.5 text-sm rounded-lg border transition-colors ${
                           !filters.selectedEmploymentTypes
                             ? "bg-gray-900 text-white border-gray-900"
@@ -275,19 +287,21 @@ const { data, isLoading } = useGetSearchVacanciesQuery({
                       >
                         All Types
                       </button>
- {filterData?.data?.employmentTypes?.map((emp: any) => (
-  <button
-    key={emp.value}
-    onClick={() => handleFilterChange("employment", emp.value)}
-    className={`px-3 py-1.5 text-sm rounded-lg border transition-colors ${
-      filters.selectedEmploymentTypes === emp.value
-        ? "bg-gray-900 text-white border-gray-900"
-        : "bg-white text-gray-700 border-gray-300 hover:bg-gray-200"
-    }`}
-  >
-    {emp.label}
-  </button>
-))}
+                      {filterData?.data?.employmentTypes?.map((emp: any) => (
+                        <button
+                          key={emp.value}
+                          onClick={() =>
+                            handleFilterChange("employment", emp.value)
+                          }
+                          className={`px-3 py-1.5 text-sm rounded-lg border transition-colors ${
+                            filters.selectedEmploymentTypes === emp.value
+                              ? "bg-gray-900 text-white border-gray-900"
+                              : "bg-white text-gray-700 border-gray-300 hover:bg-gray-200"
+                          }`}
+                        >
+                          {emp.label}
+                        </button>
+                      ))}
                     </>
                   )}
                 </div>
@@ -328,12 +342,18 @@ const { data, isLoading } = useGetSearchVacanciesQuery({
       <div className="mx-auto px-4 py-8">
         <div className="flex justify-between items-center mb-6">
           <p className="text-gray-600">
-            {data?.data?.count !== undefined ? `${data?.data.count} jobs found` : "Loading..."}
+            {data?.data?.count !== undefined
+              ? `${data?.data.count} jobs found`
+              : "Loading..."}
           </p>
           <ViewToggle viewMode={viewMode} onViewModeChange={setViewMode} />
         </div>
 
-        <JobList loading={isLoading || filterDataLoading} jobs={data?.data?.data} viewMode={viewMode} />
+        <JobList
+          loading={isLoading || filterDataLoading}
+          jobs={data?.data?.data}
+          viewMode={viewMode}
+        />
 
         <Pagination
           currentPage={data?.meta?.page || 1}
@@ -347,4 +367,4 @@ const { data, isLoading } = useGetSearchVacanciesQuery({
   );
 }
 
-export default JobSearchPage
+export default JobSearchPage;
