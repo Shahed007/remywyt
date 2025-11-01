@@ -124,7 +124,7 @@ function VacancyDetails({ id }: VacancyDetailsProps) {
             </div>
           </div>
         </div>
-
+{/* asdfgasdf */}
         {/* Right: JobDetails Sidebar */}
         <motion.div
           className="w-full md:w-[40%]"
