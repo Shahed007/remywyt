@@ -5,7 +5,7 @@ import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 
 import { FilterState, ViewMode, FilterTab } from "@/types/job";
-import { employmentTypes, } from "@/data/jobs";
+
 import { getFilterTitle, hasActiveFilters } from "@/utils/filterHelpers";
 import { JobList } from "@/components/Service-Component/JobList";
 import { ViewToggle } from "@/components/Service-Component/ViewToggle";
@@ -24,9 +24,16 @@ import { useGetSearchVacanciesQuery, useGetTheFilterVacanciesQuery } from "@/red
   const [viewMode, setViewMode] = useState<ViewMode>("grid");
   const {data: filterData, isLoading: filterDataLoading} = useGetTheFilterVacanciesQuery(undefined)
 
+
+
+
+
+
   const allIndustries = filterData?.data?.industries
   const allRegions = filterData?.data?.regions
   console.log(allRegions);
+
+// Netherlands,Belgium, Germany, France, Italy, Spain, Poland, Czech Republic, Austria, Switzerland
 
   const [filters, setFilters] = useState<FilterState>({
     selectedIndustries: [], // array of strings (multi)
@@ -178,7 +185,7 @@ const { data, isLoading } = useGetSearchVacanciesQuery({
                     className={`flex-1 py-2 px-4 text-sm font-medium text-center ${
                       activeTab === "region"
                         ? "border-b-2 border-gray-900 text-gray-900"
-                        : "text-gray-500 hover:text-gray-700"
+                         : "text-gray-500 hover:text-gray-700"
                     }`}
                   >
                     Region
@@ -240,19 +247,19 @@ const { data, isLoading } = useGetSearchVacanciesQuery({
                       >
                         All Regions
                       </button>
-                      {allRegions?.map((reg: any, idx: number) => (
-                        <button
-                          key={idx}
-                          onClick={() => handleFilterChange("region", reg.country)}
-                          className={`px-3 py-1.5 text-sm rounded-lg border transition-colors ${
-                            filters.selectedRegions === reg
-                              ? "bg-gray-900 text-white border-gray-900"
-                              : "bg-white text-gray-700 border-gray-300 hover:bg-gray-200"
-                          }`}
-                        >
-                          {reg.country}
-                        </button>
-                      ))}
+      {allRegions?.map((region: string, idx: number) => (
+  <button
+    key={idx}
+    onClick={() => handleFilterChange("region", region)}
+    className={`px-3 py-1.5 text-sm rounded-lg border transition-colors ${
+      filters.selectedRegions === region
+        ? "bg-gray-900 text-white border-gray-900"
+        : "bg-white text-gray-700 border-gray-300 hover:bg-gray-200"
+    }`}
+  >
+    {region}
+  </button>
+))}
                     </>
                   )}
 
@@ -268,19 +275,19 @@ const { data, isLoading } = useGetSearchVacanciesQuery({
                       >
                         All Types
                       </button>
-                      {employmentTypes.map((type) => (
-                        <button
-                          key={type}
-                          onClick={() => handleFilterChange("employment", type)}
-                          className={`px-3 py-1.5 text-sm rounded-lg border transition-colors ${
-                            filters.selectedEmploymentTypes === type
-                              ? "bg-gray-900 text-white border-gray-900"
-                              : "bg-white text-gray-700 border-gray-300 hover:bg-gray-200"
-                          }`}
-                        >
-                          {type}
-                        </button>
-                      ))}
+ {filterData?.data?.employmentTypes?.map((emp: any) => (
+  <button
+    key={emp.value}
+    onClick={() => handleFilterChange("employment", emp.value)}
+    className={`px-3 py-1.5 text-sm rounded-lg border transition-colors ${
+      filters.selectedEmploymentTypes === emp.value
+        ? "bg-gray-900 text-white border-gray-900"
+        : "bg-white text-gray-700 border-gray-300 hover:bg-gray-200"
+    }`}
+  >
+    {emp.label}
+  </button>
+))}
                     </>
                   )}
                 </div>
