@@ -64,7 +64,7 @@ console.log(allIndustries,"All Industries");
 });
 
   const filterPanelRef = useRef<HTMLDivElement>(null);
-
+// dfa
   const handleFilterChange = (
     type: "industry" | "region" | "employment",
     value: string
