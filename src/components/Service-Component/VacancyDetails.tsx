@@ -118,13 +118,13 @@ function VacancyDetails({ id }: VacancyDetailsProps) {
               <motion.div {...fadeInUp}>
                 <VacancyMap location={vacancy.location} />
               </motion.div>
-              <motion.div className="mt-5" {...fadeInUp}>
+              <motion.div  id="apply-now-section" className="mt-5" {...fadeInUp}>
                 <ApplicationForm vacancyId={vacancy.id} />
               </motion.div>
             </div>
           </div>
         </div>
-
+{/* asdfgasdf */}
         {/* Right: JobDetails Sidebar */}
         <motion.div
           className="w-full md:w-[40%]"

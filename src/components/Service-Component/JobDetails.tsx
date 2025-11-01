@@ -68,10 +68,22 @@ export default function JobDetails({
             <span className="font-medium">Aantal sollicitaties:</span> {applicationsCount}
           </p>
         </div>
+<button
+  type="button"
+  onClick={() => {
+    const element = document.getElementById('apply-now-section');
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }}
+  className="mt-4 bg-yellow-400 hover:bg-yellow-500 text-black font-semibold px-4 py-2 rounded text-sm"
+>
+  SOLLICITEER NU
+</button>
 
-        <button className="mt-4 bg-yellow-400 hover:bg-yellow-500 text-black font-semibold px-4 py-2 rounded text-sm">
-          SOLLICITEER NU
-        </button>
+        {/* <Link href="/vacancies/123#application-form">
+  <button className="...">SOLLICITEER NU</button>
+</Link> */}
       </div>
 
       {/* Tags */}
