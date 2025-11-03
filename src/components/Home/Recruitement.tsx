@@ -22,7 +22,7 @@ const steps: Step[] = [
     title: "Upload your CV",
     description:
       "Apply for a vacancy or submit an open application. We'll review your profile within minutes.",
-    image: "/step1.png",
+    image: "/images/upload-your-cv.png",
     iconImage: "/images/upload2-active.png",
     iconImageActive: "/images/upload2.png", // ← Your active version
   },
@@ -30,7 +30,7 @@ const steps: Step[] = [
     title: "Pre-screening within 5 minutes",
     description:
       "Our AI and team quickly assess your fit for available roles and match you accordingly.",
-    image: "/step2.jpg",
+    image: "/images/pre-screening.png",
     iconImage: "/images/message.png",
     iconImageActive: "/images/message-active.svg",
   },
@@ -38,7 +38,7 @@ const steps: Step[] = [
     title: "Intake interview with recruiter",
     description:
       "A personal call to understand your goals, skills, and preferences for the perfect match.",
-    image: "/step3.jpg",
+    image: "/images/step-3.png",
     iconImage: "/images/tv.png",
     iconImageActive: "/images/tv-active.svg",
   },
@@ -47,7 +47,7 @@ const steps: Step[] = [
     description:
       "We introduce you to the hiring company and prepare you for a successful interview.",
     image:
-      "https://images.unsplash.com/photo-1521791136064-7986c2920216?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&h=600&w=800",
+      "/images/Introduction.png",
     iconImage: "/images/people.png",
     iconImageActive: "/images/people-active.svg",
   },
@@ -56,7 +56,7 @@ const steps: Step[] = [
     description:
       "You're hired! We support your onboarding and transition into your new role in Europe.",
     image:
-      "https://images.unsplash.com/photo-1600880292089-90a7e086ee0c?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&h=600&w=800",
+      "/images/step-1.webp",
     iconImage: "/images/bag.png",
     iconImageActive: "/images/bag-active.svg",
   },
