@@ -3,19 +3,13 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
 
-import bridgedImg from "images/bridge.webp";
-import shipbuildingImg from "images/schip.webp";
-import infrastructureImg from "images/power.webp";
-import oilgasImg from "images/petrol.webp";
-import windenergyImg from "images/wind.webp";
-
 export default function SectorsSection() {
   const sectors = [
-    { title: "Bridge ", image: bridgedImg },
-    { title: "Ship building/Ship repair", image: shipbuildingImg },
-    { title: "Power & Infrastructure", image: infrastructureImg },
-    { title: "Petrochemical/Oil & Gas", image: oilgasImg },
-    { title: "Wind transition industry", image: windenergyImg },
+    { title: "Bridge", image: "/images/bridge.webp" },
+    { title: "Ship building/Ship repair", image: "/images/schip.webp" },
+    { title: "Power & Infrastructure", image: "/images/power.webp" },
+    { title: "Petrochemical/Oil & Gas", image: "/images/petrol.webp" },
+    { title: "Wind transition industry", image: "/images/wind.webp" },
   ];
 
   return (
