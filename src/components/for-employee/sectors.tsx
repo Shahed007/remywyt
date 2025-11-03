@@ -3,11 +3,11 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
 
-import bridgedImg from "@/assets/employee/bridge.webp";
-import shipbuildingImg from "@/assets/employee/schip.webp";
-import infrastructureImg from "@/assets/employee/power.webp";
-import oilgasImg from "@/assets/employee/petrol.webp";
-import windenergyImg from "@/assets/employee/wind.webp";
+import bridgedImg from "images/bridge.webp";
+import shipbuildingImg from "images/schip.webp";
+import infrastructureImg from "images/power.webp";
+import oilgasImg from "images/petrol.webp";
+import windenergyImg from "images/wind.webp";
 
 export default function SectorsSection() {
   const sectors = [
