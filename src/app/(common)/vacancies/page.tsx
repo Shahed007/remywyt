@@ -28,10 +28,6 @@ function JobSearchPage() {
 
   const allIndustries = filterData?.data?.industries;
   const allRegions = filterData?.data?.regions;
-console.log(allIndustries,"All Industries");
-
-
-  
 
   const [filters, setFilters] = useState<FilterState>({
     selectedIndustries: [], // array of strings (multi)
@@ -39,7 +35,6 @@ console.log(allIndustries,"All Industries");
     selectedEmploymentTypes: "", // single string
   });
 
-  // console.log(filters.selectedIndustries[0]);
 
   // Sync URL search params on mount
   useEffect(() => {

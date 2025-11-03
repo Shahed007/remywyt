@@ -3,35 +3,19 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
 
-// Import your sector images
-import utilityImg from "@/assets/employee/Illustration.png";
-import shipbuildingImg from "@/assets/employee/I.png";
-import infrastructureImg from "@/assets/employee/I2.png";
-import oilgasImg from "@/assets/employee/I3.png";
-import windenergyImg from "@/assets/employee/I4.png";
+import bridgedImg from "@/assets/employee/bridge.webp";
+import shipbuildingImg from "@/assets/employee/schip.webp";
+import infrastructureImg from "@/assets/employee/power.webp";
+import oilgasImg from "@/assets/employee/petrol.webp";
+import windenergyImg from "@/assets/employee/wind.webp";
 
 export default function SectorsSection() {
   const sectors = [
-    {
-      title: "Utility",
-      image: utilityImg,
-    },
-    {
-      title: "Ship building/Ship repair",
-      image: shipbuildingImg,
-    },
-    {
-      title: "Infrastructure",
-      image: infrastructureImg,
-    },
-    {
-      title: "Petrochemical/Oil & Gas",
-      image: oilgasImg,
-    },
-    {
-      title: "Wind transition industry",
-      image: windenergyImg,
-    },
+    { title: "Bridge ", image: bridgedImg },
+    { title: "Ship building/Ship repair", image: shipbuildingImg },
+    { title: "Power & Infrastructure", image: infrastructureImg },
+    { title: "Petrochemical/Oil & Gas", image: oilgasImg },
+    { title: "Wind transition industry", image: windenergyImg },
   ];
 
   return (
@@ -72,9 +56,7 @@ export default function SectorsSection() {
             hidden: { opacity: 0 },
             visible: {
               opacity: 1,
-              transition: {
-                staggerChildren: 0.2,
-              },
+              transition: { staggerChildren: 0.2 },
             },
           }}
         >
@@ -86,22 +68,20 @@ export default function SectorsSection() {
                 visible: { opacity: 1, y: 0 },
               }}
               transition={{ duration: 0.5 }}
-              className="group bg-white rounded-2xl p-8 text-center cursor-pointer border border-gray-100 overflow-hidden hover:shadow-xl transition-all duration-500 hover:-translate-y-2"
+              className="bg-white rounded-2xl p-8 text-center border border-gray-100 overflow-hidden"
             >
-              {/* Image */}
               <div className="mb-6 flex justify-center rounded-lg overflow-hidden">
                 <div className="relative w-96 h-96">
                   <Image
                     src={sector.image}
                     alt={sector.title}
                     fill
-                    className="object-cover rounded-lg transition-transform duration-700 group-hover:scale-110"
+                    className="object-cover rounded-lg"
                   />
                 </div>
               </div>
 
-              {/* Title */}
-              <h3 className="text-xl font-semibold text-[#1C1917] transition-colors duration-300 group-hover:text-[#DE9400]">
+              <h3 className="text-xl font-semibold text-[#1C1917]">
                 {sector.title}
               </h3>
             </motion.div>
