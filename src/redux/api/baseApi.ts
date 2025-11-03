@@ -22,6 +22,8 @@ const baseQuery = fetchBaseQuery({
   // credentials: "include", // ✅ includes HttpOnly cookies like refresh token
 });
 
+// agian need to handle 401 errors and refresh token
+
 const baseQueryWithReauth: BaseQueryFn<
   string | FetchArgs,
   unknown,
