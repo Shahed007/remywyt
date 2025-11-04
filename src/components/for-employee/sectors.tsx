@@ -9,7 +9,7 @@ export default function SectorsSection() {
     { title: "Ship building/Ship repair", image: "/images/Schip.png" },
     { title: "Power & Infrastructure", image: "/images/Power.png" },
     { title: "Petrochemical/Oil & Gas", image: "/images/Petrol.png" },
-    { title: "Wind transition industry", image: "/images/Wind.png" },
+    { title: "Wind transition industry", image: "/images/wind.png" },
   ];
 
   return (
