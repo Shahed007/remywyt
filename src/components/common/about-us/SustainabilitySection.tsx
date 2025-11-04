@@ -1,34 +1,29 @@
-"use client"; 
+"use client";
 
 import React from "react";
 import Image from "next/image";
 
-import Car from "@/assets/about-us/Sustainbility/car.png";
-import Building from "@/assets/about-us/Sustainbility/building.png";
-import Laptop from "@/assets/about-us/Sustainbility/laptop.png";
-import Frame from "@/assets/about-us/Sustainbility/Frame.png";
-
 const data = [
   {
-    img: Car,
+    img: "/images/Sustainbility/car.png",
     title: "Efficient transportation",
     description:
       "We minimize travel movements and increasingly opt for sustainable transport solutions, such as carpooling and electric vehicles.",
   },
   {
-    img: Building,
+    img: "/images/Sustainbility/building.png",
     title: "Sustainable offices",
     description:
       "Our facilities are energy-efficient, and where possible, we use green electricity.",
   },
   {
-    img: Laptop,
+    img: "/images/Sustainbility/laptop.png",
     title: "Digitalization",
     description:
       "By promoting digital processes and online meetings, we reduce unnecessary paper usage and travel.",
   },
   {
-    img: Frame,
+    img: "/images/Sustainbility/Frame.png",
     title: "Working with sustainable partners",
     description:
       "We collaborate with suppliers and clients who share the same commitment to sustainability.",
@@ -44,10 +39,6 @@ const SustainabilitySection: React.FC = () => {
             key={index}
             className="group relative flex flex-col items-start p-8 border-r border-b border-gray-100 bg-white cursor-pointer transition-all duration-300 hover:bg-gradient-to-br hover:shadow-xl hover:-translate-y-1 rounded-lg"
           >
-            {/* Glow-like background on hover */}
-            {/* <div className="absolute inset-0 rounded-lg bg-gradient-to-br from-transparent to-yellow-50 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div> */}
-
-            {/* Icon */}
             <div className="mb-4 transform transition-transform duration-300 group-hover:scale-110 group-hover:rotate-2 z-10 relative">
               <Image
                 src={item.img}
@@ -58,12 +49,10 @@ const SustainabilitySection: React.FC = () => {
               />
             </div>
 
-            {/* Title */}
-            <h3 className="text-lg font-semibold text-gray-800 mb-2 transition-colors duration-300  z-10 relative">
+            <h3 className="text-lg font-semibold text-gray-800 mb-2 z-10 relative">
               {item.title}
             </h3>
 
-            {/* Description */}
             <p className="text-gray-500 text-sm leading-relaxed z-10 relative">
               {item.description}
             </p>

@@ -10,7 +10,7 @@ import { JobList } from "@/components/Service-Component/JobList";
 import { ViewToggle } from "@/components/Service-Component/ViewToggle";
 import { Pagination } from "@/components/Service-Component/Pagination";
 import { JobSearchForm } from "@/components/Service-Component/SearchForm";
-import craneImg from "@/assets/Crane.png";
+// import craneImg from "@/assets/Crane.png";
 import ServiceSection from "@/components/Home/ServiceSection";
 import {
   useGetSearchVacanciesQuery,
@@ -323,7 +323,7 @@ function JobSearchPage() {
           {/* Image */}
           <div className="relative w-full max-w-sm h-[250px] lg:h-[300px]">
             <Image
-              src={craneImg}
+              src="/images/Crane.png"
               alt="Construction crane"
               fill
               className="object-contain opacity-80"

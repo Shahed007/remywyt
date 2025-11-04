@@ -6,10 +6,10 @@ import Image from "next/image";
 export default function SectorsSection() {
   const sectors = [
     { title: "Bridge", image: "/images/bridge.webp" },
-    { title: "Ship building/Ship repair", image: "/images/schip.webp" },
-    { title: "Power & Infrastructure", image: "/images/power.webp" },
-    { title: "Petrochemical/Oil & Gas", image: "/images/petrol.webp" },
-    { title: "Wind transition industry", image: "/images/wind.webp" },
+    { title: "Ship building/Ship repair", image: "/images/Schip.png" },
+    { title: "Power & Infrastructure", image: "/images/Power.png" },
+    { title: "Petrochemical/Oil & Gas", image: "/images/Petrol.png" },
+    { title: "Wind transition industry", image: "/images/Wind.png" },
   ];
 
   return (
