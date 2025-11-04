@@ -15,17 +15,17 @@ import { FaXTwitter } from "react-icons/fa6";
 // Example links
 const employers = [
   { label: "Our services", href: "/services" },
-  { label: "Self-employed", href: "/self-employed" },
+  { label: "Self-employed", href: "/for-employee" },
 ];
 
 const jobSeekers = [
   { label: "Vacancies", href: "/vacancies" },
-  { label: "Self-employed", href: "/self-employed" },
+  { label: "Self-employed", href: "/for-employee" },
 ];
 
 const company = [
-  { label: "About us", href: "/about" },
-  { label: "Contact", href: "/contact" },
+  { label: "About us", href: "/about-us" },
+  { label: "Contact", href: "/contact-us" },
 ];
 
 export default function Footer() {
