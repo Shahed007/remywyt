@@ -36,6 +36,13 @@ body {
 }
 */
 
+
+.reset-tailwind * {
+  all: unset;
+  display: revert;
+}
+
+
 /* Instead, apply font only where needed */
 .text-chakra,
 p,

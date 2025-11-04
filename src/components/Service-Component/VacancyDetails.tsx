@@ -11,6 +11,7 @@ import SimilarVacancy from "./SimilarVacancy";
 import { Button } from "antd";
 import { useGetVacanciesDetailQuery } from "@/redux/service/vacancies/vacanciesApi";
 import Bg from "@/assets/vacancies/background.png"
+import bg2 from "@/assets/vacancies/HTC-Fallback-1.png"
 import Loading from "@/app/loading";
 import { VacancyDetail } from "@/types/global";
 
@@ -58,7 +59,7 @@ function VacancyDetails({ id }: VacancyDetailsProps) {
           transition={{ delay: 0.4, duration: 0.4 }}
           className="absolute left-10 -bottom-14 w-20 h-20 rounded-full overflow-hidden border-4 border-white shadow-lg"
         >
-          <Image src={vacancy.bannerImage || Bg} alt={`${vacancy.title} logo`} fill className="object-cover" />
+          <Image src={vacancy.bannerImage || bg2} alt={`${vacancy.title} logo`} fill className="object-cover" />
         </motion.div>
       </div>
 

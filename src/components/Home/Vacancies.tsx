@@ -120,12 +120,12 @@ export function VacancyCard({ vacancy }: { vacancy: VacancyProps }) {
           </div>
 
           {/* Company Badge */}
-          <div className="absolute left-3 top-3 z-10">
+          {/* <div className="absolute left-3 top-3 z-10">
             <CompanyBadge
               code={vacancy.company.code}
               name={vacancy.company.name}
             />
-          </div>
+          </div> */}
 
           {/* Gradient overlay */}
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent z-5" />
