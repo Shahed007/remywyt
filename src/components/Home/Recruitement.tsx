@@ -56,7 +56,7 @@ const steps: Step[] = [
     description:
       "You're hired! We support your onboarding and transition into your new role in Europe.",
     image:
-      "/images/step-1.webp",
+      "/images/getting-started.png",
     iconImage: "/images/bag.png",
     iconImageActive: "/images/bag-active.svg",
   },
