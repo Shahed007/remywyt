@@ -102,15 +102,15 @@ const TestimonialCard = ({
         />
         <div className="flex items-center gap-2">
           <div className="gap-2">
-<div className="flex text-left text-sm font-bold  items-center uppercase gap-2">
-  {name}
-  <CountryFlag
-    countryCode={countryCode}
-    svg
-    style={{ width: "20px", height: "15px", borderRadius: "2px" }}
-    aria-label={country}
-  />
-</div>
+            <div className="flex text-left text-sm font-bold  items-center uppercase gap-2">
+              {name}
+              <CountryFlag
+                countryCode={countryCode}
+                svg
+                style={{ width: "20px", height: "15px", borderRadius: "2px" }}
+                aria-label={country}
+              />
+            </div>
 
             <p className="text-xs text-gray-500">{role}</p>
           </div>
@@ -128,7 +128,7 @@ const FeaturedTestimonials = () => {
   useEffect(() => {
     const interval = setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % totalMarkers);
-    }, 1000);
+    }, 2000);
 
     return () => clearInterval(interval);
   }, []);
@@ -161,57 +161,57 @@ const FeaturedTestimonials = () => {
             />
 
             {/* ——— PHILIPPINES ——— */}
-      {/* ——— PHILIPPINES ——— */}
-<div
-      className="absolute z-50" // ✅ ensure this wrapper participates in stacking
-      style={{
-        top: "22%",
-        left: "57%",
-        transform: "translate(-50%, -50%)",
-      }}
-    >
-      {/* Yellow Dot */}
-      <Image
-        src={yellowDot}
-        alt="Philippines"
-        width={10}
-        height={10}
-        className="w-auto h-auto"
-      />
-
-      {/* Tooltip */}
-      {activeIndex === 0 && (
-        <div
-          className="absolute z-[9999] pointer-events-none " // ✅ max priority
-          style={{
-            top: "-40px",
-            left: "50%",
-            transform: "translateX(-50%)",
-          }}
-        >
-          <div style={{ animation: "fadeInUp 0.4s ease-out forwards" }}>
-            <Image
-              src={phlinesText}
-              alt="Philippines"
-              width={160}
-              height={40}
-              className="drop-shadow-lg"
+            {/* ——— PHILIPPINES ——— */}
+            <div
+              className="absolute z-50" // ✅ ensure this wrapper participates in stacking
               style={{
-                width: "160px",
-                height: "auto",
-                maxWidth: "none",
+                top: "12%",
+                left: "57%",
+                transform: "translate(-50%, -50%)",
               }}
-            />
-          </div>
-        </div>
-      )}
-    </div>
+            >
+              {/* Yellow Dot */}
+              <Image
+                src={yellowDot}
+                alt="Philippines"
+                width={10}
+                height={10}
+                className="w-auto h-auto"
+              />
+
+              {/* Tooltip */}
+              {activeIndex === 0 && (
+                <div
+                  className="absolute z-[9999] pointer-events-none " // ✅ max priority
+                  style={{
+                    top: "-40px",
+                    left: "140%",
+                    transform: "translateX(-50%)",
+                  }}
+                >
+                  <div style={{ animation: "fadeInUp 0.4s ease-out forwards" }}>
+                    <Image
+                      src={phlinesText}
+                      alt="Philippines"
+                      width={160}
+                      height={40}
+                      className="drop-shadow-lg"
+                      style={{
+                        width: "160px",
+                        height: "auto",
+                        maxWidth: "none",
+                      }}
+                    />
+                  </div>
+                </div>
+              )}
+            </div>
 
             {/* ——— NETHERLANDS ——— */}
             <div
               className="absolute"
               style={{
-                top: "14%",
+                top: "10%",
                 left: "53%",
                 transform: "translate(-50%, -50%)",
               }}
@@ -264,7 +264,7 @@ const FeaturedTestimonials = () => {
               />
               {activeIndex === 2 && (
                 <div
-                  className="absolute left-1/2 -top-16 z-50 pointer-events-none"
+                  className="absolute left-1/2 -top-12 z-50 pointer-events-none"
                   style={{ transform: "translateX(-50%)" }}
                 >
                   <div style={{ animation: "fadeInUp 0.4s ease-out forwards" }}>
@@ -381,7 +381,7 @@ const FeaturedTestimonials = () => {
               />
               {activeIndex === 5 && (
                 <div
-                  className="absolute left-1/2 -top-16 z-50 pointer-events-none"
+                  className="absolute left-1/2 -top-14 z-50 pointer-events-none"
                   style={{ transform: "translateX(-50%)" }}
                 >
                   <div style={{ animation: "fadeInUp 0.4s ease-out forwards" }}>
@@ -445,8 +445,8 @@ const FeaturedTestimonials = () => {
             <div
               className="absolute"
               style={{
-                top: "18%",
-                left: "61%",
+                top: "15%",
+                left: "60%",
                 transform: "translate(-50%, -50%)",
               }}
             >

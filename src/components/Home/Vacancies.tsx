@@ -13,7 +13,7 @@ import { Badge } from "@/components/ui/badge";
 import { useGetVacanciesQuery } from "@/redux/service/vacancies/vacanciesApi";
 import VacancyCardSkeleton from "../card/VacancyCardSkeleton";
 import { transformVacancy } from "@/utils/transformVacancy";
-import fallbackImage from "@/assets/v1.png";
+import fallbackImage from "@/assets/vacancies/HTC-Fallback-1.png";
 
 export type VacancyProps = {
   id: string | number;

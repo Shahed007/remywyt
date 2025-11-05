@@ -88,7 +88,7 @@ export default function Faq() {
   ];
 
   return (
-    <div className="min-h-screen md:mt-[200px] mt-[100px] px-4 max-w-7xl mx-auto">
+    <div className="md:mb-16 mb-8 md:mt-[200px] mt-[100px] px-4 max-w-7xl mx-auto">
       <div className="mx-auto">
         {/* Header Section */}
         <div className="text-center md:mb-10 mb-6">

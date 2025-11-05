@@ -132,7 +132,7 @@ export default function Footer() {
         </div>
 
         {/* Divider */}
-        <hr className="border-gray-800 my-8" />
+        <hr className="border-[#3D3A39] my-8" />
 
         {/* Middle Section: Links & Certifications */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
@@ -196,7 +196,7 @@ export default function Footer() {
         </div>
 
         {/* Divider */}
-        <hr className="border-gray-800 my-8" />
+ 
 
         {/* Bottom Bar: Copyright & Legal Links */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
@@ -210,14 +210,14 @@ export default function Footer() {
             >
               General terms
             </Link>
-            <div className="border-l border-gray-600 mx-2"></div>
+            <div className=" border-gray-600 mx-2"></div>
             <Link
               href="/privacy"
               className="text-[#79716B] hover:text-white hover:opacity-90"
             >
               Privacy
             </Link>
-            <div className="border-l border-gray-600 mx-2"></div>
+            <div className=" border-gray-600 mx-2"></div>
             <Link
               href="/anti-discrimination"
               className="text-[#79716B] hover:text-white hover:opacity-90"
