@@ -91,7 +91,7 @@ export default function Faq() {
     <div className="min-h-screen md:mt-[200px] mt-[100px] px-4 max-w-7xl mx-auto">
       <div className="mx-auto">
         {/* Header Section */}
-        <div className="text-center mb-16">
+        <div className="text-center md:mb-10 mb-6">
           <div
             className="flex h-6 mb-3 max-w-[300px] px-3 py-1 justify-center gap-2 bg-[rgba(250,187,0,0.15)] backdrop-blur-[10px] mx-auto items-center rounded-md text-[11px] uppercase tracking-wider text-[#DE9400] leading-none"
             style={{ fontWeight: 300 }}

@@ -10,11 +10,11 @@ import ApplicationForm from "./ApplicationForm";
 import SimilarVacancy from "./SimilarVacancy";
 import { Button } from "antd";
 import { useGetVacanciesDetailQuery } from "@/redux/service/vacancies/vacanciesApi";
-import Bg from "@/assets/vacancies/background.png"
-import bg2 from "@/assets/vacancies/HTC-Fallback-1.png"
-import Loading from "@/app/loading";
-import { VacancyDetail } from "@/types/global";
+import Bg from "@/assets/vacancies/background.png";
 
+
+import { VacancyDetail } from "@/types/global";
+import Loading from "@/lib/loadeer";
 
 const fadeInUp = {
   initial: { opacity: 0, y: 30 },
@@ -38,7 +38,8 @@ function VacancyDetails({ id }: VacancyDetailsProps) {
   const { data, isLoading, isError } = useGetVacanciesDetailQuery(id);
 
   if (isLoading) return <Loading />;
-  if (isError || !data) return <p className="text-center mt-10">Failed to load vacancy details.</p>;
+  if (isError || !data)
+    return <p className="text-center mt-10">Failed to load vacancy details.</p>;
 
   // Extract the vacancy details for easier access
   const vacancy: VacancyDetail["data"] = data.data;
@@ -49,7 +50,12 @@ function VacancyDetails({ id }: VacancyDetailsProps) {
       <div className="relative">
         <motion.div {...fadeInUp}>
           <div className="relative w-full h-[400px]">
-            <Image src={vacancy.bannerImage || Bg} alt={vacancy.title} fill className="object-cover" />
+            <Image
+              src={vacancy?.bannerImage || Bg}
+              alt={vacancy?.title}
+              fill
+              className="object-cover"
+            />
           </div>
         </motion.div>
 
@@ -59,12 +65,17 @@ function VacancyDetails({ id }: VacancyDetailsProps) {
           transition={{ delay: 0.4, duration: 0.4 }}
           className="absolute left-10 -bottom-14 w-20 h-20 rounded-full overflow-hidden border-4 border-white shadow-lg"
         >
-          <Image src={vacancy.bannerImage || bg2} alt={`${vacancy.title} logo`} fill className="object-cover" />
+          <Image
+            src={vacancy?.bannerImage || Bg}
+            alt={`${vacancy?.title} logo`}
+            fill
+            className="object-cover"
+          />
         </motion.div>
       </div>
 
       {/* Main Content */}
-      <motion.div 
+      <motion.div
         initial="initial"
         whileInView="animate"
         viewport={{ once: true, margin: "-100px" }}
@@ -76,8 +87,11 @@ function VacancyDetails({ id }: VacancyDetailsProps) {
           <div className="bg-white">
             <div className="max-w-4xl mx-auto px-6 py-8">
               {/* Job Title */}
-              <motion.h1 className="text-3xl font-bold text-gray-900 mb-6" {...fadeInUp}>
-                {vacancy.title}
+              <motion.h1
+                className="text-3xl font-bold text-gray-900 mb-6"
+                {...fadeInUp}
+              >
+                {vacancy?.title}
               </motion.h1>
 
               {/* Job Info Badges */}
@@ -89,21 +103,21 @@ function VacancyDetails({ id }: VacancyDetailsProps) {
                 <div className="flex items-center gap-2 text-gray-600">
                   <MapPin className="w-4 h-4 text-[#A9A29D]" />
                   <span className="text-base font-semibold">
-                    {vacancy.location.city}, {vacancy.location.country}
+                    {vacancy?.location?.city}, {vacancy?.location?.country}
                   </span>
                 </div>
 
                 {/* Industry */}
                 <div className="flex items-center gap-2">
                   <span className="text-base font-semibold bg-[#F2F2F2] text-[#1C1917] px-2 py-1 rounded">
-                    {vacancy.industry.name}
+                    {vacancy?.industry?.name}
                   </span>
                 </div>
 
                 {/* Employment Type */}
                 <div className="flex items-center gap-2">
                   <span className="text-base bg-[#FFF6D7] font-semibold text-[#DE9400] px-2 py-1 rounded-md">
-                    {vacancy.employmentType}
+                    {vacancy?.employmentType}
                   </span>
                 </div>
               </motion.div>
@@ -119,13 +133,13 @@ function VacancyDetails({ id }: VacancyDetailsProps) {
               <motion.div {...fadeInUp}>
                 <VacancyMap location={vacancy.location} />
               </motion.div>
-              <motion.div  id="apply-now-section" className="mt-5" {...fadeInUp}>
-                <ApplicationForm vacancyId={vacancy.id} />
+              <motion.div id="apply-now-section" className="mt-5" {...fadeInUp}>
+                <ApplicationForm vacancyId={vacancy?.id} />
               </motion.div>
             </div>
           </div>
         </div>
-{/* asdfgasdf */}
+        {/* asdfgasdf */}
         {/* Right: JobDetails Sidebar */}
         <motion.div
           className="w-full md:w-[40%]"
@@ -142,7 +156,7 @@ function VacancyDetails({ id }: VacancyDetailsProps) {
             workingHours={vacancy.workingHours}
             tags={vacancy.tags}
             applicationsCount={vacancy.applicationsCount}
-             user={data.data.user} // <-- dynamic user
+            user={data.data.user} // <-- dynamic user
           />
         </motion.div>
       </motion.div>
@@ -162,10 +176,13 @@ function VacancyDetails({ id }: VacancyDetailsProps) {
           transition={{ duration: 0.5 }}
         >
           <div className="flex-1">
-            <h2 className="text-2xl font-semibold text-gray-900 mb-3">Similar Vacancies</h2>
+            <h2 className="text-2xl font-semibold text-gray-900 mb-3">
+              Similar Vacancies
+            </h2>
             <div className="w-16 h-1 bg-[#facc15] mb-6"></div>
             <p className="text-gray-600 max-w-md">
-              Don&apos;t miss out on the opportunity to be among the first to apply for these vacancies
+              Don&apos;t miss out on the opportunity to be among the first to
+              apply for these vacancies
             </p>
           </div>
           <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.98 }}>
