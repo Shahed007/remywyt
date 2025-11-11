@@ -44,6 +44,28 @@ body {
 }
 
 
+/* Hide only the Google banner bar */
+.goog-te-banner-frame {
+  display: none !important;
+}
+
+/* Prevent Google from shifting layout */
+body {
+  top: 0px !important;
+}
+
+/* Hide the injected iframe bar but keep functionality */
+.skiptranslate iframe {
+  visibility: hidden !important;
+  height: 0 !important;
+  border: none !important;
+}
+
+/* Hide wrapper */
+.skiptranslate {
+  height: 0 !important;
+  overflow: hidden !important;
+}
 
 
 .reset-tailwind * {

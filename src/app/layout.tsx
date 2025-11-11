@@ -6,6 +6,7 @@ import { Inter } from "next/font/google";
 import { Toaster } from "sonner";
 import "./globals.css";
 import FacebookPixel from "@/FacebookPixel";
+import GoogleTranslateLoader from "@/components/shared/GoogleTranslate/Translate";
 
 const inter = Inter({
   weight: ["300", "400", "500", "600", "700"],
@@ -44,6 +45,7 @@ export default function RootLayout({
             <>
               <div className="min-h-screen grid grid-rows-[auto_1fr_auto] max-w-[100vw] overflow-hidden">
                 <FacebookPixel />
+                   <GoogleTranslateLoader />
                 {children}
               </div>
               {/* <ScrollToTopButton /> */}
