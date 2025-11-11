@@ -1,7 +1,7 @@
 // import ScrollToTopButton from "@/components/ui/ScrollToTopButton/ScrollToTopButton";
 import { NextUiProvider } from "@/lib/providers/NextUIProvider";
 import ReduxProvider from "@/redux/ReduxProvider";
-import type { Metadata } from "next";
+// import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { Toaster } from "sonner";
 import "./globals.css";
@@ -15,11 +15,11 @@ const inter = Inter({
   variable: "--font-inter",
 });
 
-export const metadata: Metadata = {
-  title: "HTC TECHNIEK",
-  description:
-    "Efinancial is a full-service accounting and tax preparation firm specializing in small business accounting, tax preparation, and bookkeeping services.",
-};
+// export const metadata: Metadata = {
+//   title: "HTC TECHNIEK",
+//   description:
+//     "Efinancial is a full-service accounting and tax preparation firm specializing in small business accounting, tax preparation, and bookkeeping services.",
+// };
 
 export default function RootLayout({
   children,

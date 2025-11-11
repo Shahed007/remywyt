@@ -37,9 +37,22 @@ body {
 */
 
 
+
+/* ✅ Prevent Google from pushing your layout down */
+body {
+    top: 0px !important ;
+}
+
+
+
+
 .reset-tailwind * {
   all: unset;
   display: revert;
+}
+
+body {
+  top: 0 !important;
 }
 
 
