@@ -47,7 +47,7 @@ const steps: Step[] = [
     description:
       "We introduce you to the hiring company and prepare you for a successful interview.",
     image:
-      "/images/introduction.png",
+      "/images/Introduction.png",
     iconImage: "/images/people.png",
     iconImageActive: "/images/people-active.svg",
   },
