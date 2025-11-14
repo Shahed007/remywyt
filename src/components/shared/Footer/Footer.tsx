@@ -5,9 +5,9 @@ import Image from "next/image";
 import { useMemo } from "react";
 
 // Import certification/partner logos
-import logo1 from "@/assets/footer/f1.png";
-import logo2 from "@/assets/footer/f2.png";
-import logo3 from "@/assets/footer/f3.png";
+import logo1 from "@/assets/footer/Group 8 (1).png";
+import logo2 from "@/assets/footer/Frame 2147224405.png";
+import logo3 from "@/assets/footer/SNA.png";
 import logo4 from "@/assets/footer/Frame (4).png";
 import { FaInstagram, FaLinkedin } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
@@ -32,7 +32,7 @@ export default function Footer() {
   const year = useMemo(() => new Date().getFullYear(), []);
 
   return (
-    <footer role="contentinfo" className="bg-[#1c1a18] text-[#878686]">
+    <footer role="contentinfo" className="bg-[#1C1917] text-[#878686]">
       <div className="container mx-auto px-4 md:px-6 py-10">
         {/* Top Section: Logo, Tagline, Contact & Rating */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
@@ -53,7 +53,7 @@ export default function Footer() {
               Your talent in the right place
             </h4>
 
-            <div className="space-y-1 text-sm text-[#79716B] opacity-75">
+            <div className="space-y-1 text-sm text-[#79716B]">
               <p>Rivium Quadrant 2, 2909 LC Capelle aan den IJssel</p>
               <Link
                 href="mailto:info@htctechniek.com"
@@ -72,26 +72,52 @@ export default function Footer() {
             <div className="flex items-center gap-2">
               {/* Simple star rating (5 stars, 4.8 filled) */}
               <div className="flex">
-                {[...Array(5)].map((_, i) => (
-                  <svg
-                    key={i}
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 20 20"
-                    fill="#F4C015"
-                    className="w-4 h-4"
-                  >
-                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.54-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.462a1 1 0 00.95-.69l1.07-3.292z" />
-                  </svg>
-                ))}
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
+  <path d="M9.84427 1.2814C9.50437 0.572871 8.49442 0.572867 8.15452 1.28139L6.27226 5.205L1.93972 5.77307C1.15968 5.87535 0.842872 6.83776 1.41809 7.3809L4.58499 10.3712L3.78988 14.6423C3.64519 15.4195 4.46694 16.0088 5.15637 15.6366L8.9994 13.5619L12.8424 15.6366C13.5318 16.0088 14.3536 15.4195 14.2089 14.6423L13.4137 10.3712L16.5807 7.3809C17.1559 6.83776 16.8391 5.87535 16.0591 5.77307L11.7265 5.205L9.84427 1.2814Z" fill="#FFB700"/>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
+  <path d="M9.84427 1.2814C9.50437 0.572871 8.49442 0.572867 8.15452 1.28139L6.27226 5.205L1.93972 5.77307C1.15968 5.87535 0.842872 6.83776 1.41809 7.3809L4.58499 10.3712L3.78988 14.6423C3.64519 15.4195 4.46694 16.0088 5.15637 15.6366L8.9994 13.5619L12.8424 15.6366C13.5318 16.0088 14.3536 15.4195 14.2089 14.6423L13.4137 10.3712L16.5807 7.3809C17.1559 6.83776 16.8391 5.87535 16.0591 5.77307L11.7265 5.205L9.84427 1.2814Z" fill="#FFB700"/>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
+  <path d="M9.84427 1.2814C9.50437 0.572871 8.49442 0.572867 8.15452 1.28139L6.27226 5.205L1.93972 5.77307C1.15968 5.87535 0.842872 6.83776 1.41809 7.3809L4.58499 10.3712L3.78988 14.6423C3.64519 15.4195 4.46694 16.0088 5.15637 15.6366L8.9994 13.5619L12.8424 15.6366C13.5318 16.0088 14.3536 15.4195 14.2089 14.6423L13.4137 10.3712L16.5807 7.3809C17.1559 6.83776 16.8391 5.87535 16.0591 5.77307L11.7265 5.205L9.84427 1.2814Z" fill="#FFB700"/>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
+  <path d="M9.84427 1.2814C9.50437 0.572871 8.49442 0.572867 8.15452 1.28139L6.27226 5.205L1.93972 5.77307C1.15968 5.87535 0.842872 6.83776 1.41809 7.3809L4.58499 10.3712L3.78988 14.6423C3.64519 15.4195 4.46694 16.0088 5.15637 15.6366L8.9994 13.5619L12.8424 15.6366C13.5318 16.0088 14.3536 15.4195 14.2089 14.6423L13.4137 10.3712L16.5807 7.3809C17.1559 6.83776 16.8391 5.87535 16.0591 5.77307L11.7265 5.205L9.84427 1.2814Z" fill="#FFB700"/>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
+  <path d="M9.84427 1.2814C9.50437 0.572871 8.49442 0.572867 8.15452 1.28139L6.27226 5.205L1.93972 5.77307C1.15968 5.87535 0.842872 6.83776 1.41809 7.3809L4.58499 10.3712L3.78988 14.6423C3.64519 15.4195 4.46694 16.0088 5.15637 15.6366L8.9994 13.5619L12.8424 15.6366C13.5318 16.0088 14.3536 15.4195 14.2089 14.6423L13.4137 10.3712L16.5807 7.3809C17.1559 6.83776 16.8391 5.87535 16.0591 5.77307L11.7265 5.205L9.84427 1.2814Z" fill="#FFB700"/>
+</svg>
+
+  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
+    <mask
+      id="mask0_489_934"
+      maskUnits="userSpaceOnUse"
+      x="1"
+      y="0"
+      width="16"
+      height="16"
+    >
+      <path
+        d="M9.84427 1.2814C9.50437 0.572871 8.49442 0.572867 8.15452 1.28139L6.27226 5.205L1.93972 5.77307C1.15968 5.87535 0.842872 6.83776 1.41809 7.3809L4.58499 10.3712L3.78988 14.6423C3.64519 15.4195 4.46694 16.0088 5.15637 15.6366L8.9994 13.5619L12.8424 15.6366C13.5318 16.0088 14.3536 15.4195 14.2089 14.6423L13.4137 10.3712L16.5807 7.3809C17.1559 6.83776 16.8391 5.87535 16.0591 5.77307L11.7265 5.205L9.84427 1.2814Z"
+        fill="#FFB700"
+      />
+    </mask>
+    <g mask="url(#mask0_489_934)">
+      <rect x="1" width="16" height="16" fill="#FFB700" />
+      <rect x="9" width="8" height="16" fill="#57534E" />
+    </g>
+  </svg>
+
+
               </div>
-              <span className="text-yellow-400 font-semibold text-sm">76</span>
+              <span className="text-yellow-400 font-semibold text-sm">7.6</span>
             </div>
-            <p className="text-[#79716B] opacity-55">Powered by Google</p>
+            <p className="text-[#79716B] ">Powered by Google</p>
             <Link
               href="/rate-us"
               className="bg-yellow-400 hover:bg-yellow-500 text-black font-semibold px-5 py-2 rounded text-sm transition"
             >
-              Rate us
+          RATE US
             </Link>
           </div>
         </div>
@@ -152,7 +178,7 @@ export default function Footer() {
                     <li key={item.href}>
                       <Link
                         href={item.href}
-                        className="text-sm text-gray-300 hover:text-white hover:opacity-90 transition"
+                        className="text-sm text-white hover:text-white hover:opacity-90 transition"
                       >
                         {item.label}
                       </Link>
@@ -167,7 +193,7 @@ export default function Footer() {
           <div className="grid grid-cols-2 sm:grid-cols-2 gap-6">
             {/* Certified By */}
             <div>
-              <h5 className="text-xs font-semibold tracking-widest text-gray-500 mb-3 uppercase">
+              <h5 className="text-xs font-semibold tracking-widest text-[#79716B] mb-3 uppercase">
                 Certified by
               </h5>
               <div className="flex flex-wrap gap-5">
@@ -185,7 +211,7 @@ export default function Footer() {
 
             {/* Partnership */}
             <div>
-              <h5 className="text-xs font-semibold tracking-widest text-gray-500 mb-3 uppercase">
+              <h5 className="text-xs font-semibold tracking-widest text-[#79716B] mb-3 uppercase">
                 Partnership
               </h5>
               <div className="h-[130px] w-[130px]">
@@ -203,26 +229,26 @@ export default function Footer() {
           <div className="text-[#79716B] md:text-left text-center">
             © {year} HTC Techniek
           </div>
-          <div className="flex flex-wrap justify-center md:justify-end gap-4 md:gap-6">
+          <div className="flex flex-wrap justify-center md:justify-end gap-2 md:gap-2">
             <Link
               href="/terms"
-              className="text-[#79716B] hover:text-white hover:opacity-90"
+              className="text-[#79716B] "
             >
-              General terms
+          General terms and conditions
             </Link>
             <div className=" border-gray-600 mx-2"></div>
             <Link
               href="/privacy"
-              className="text-[#79716B] hover:text-white hover:opacity-90"
+              className="text-[#79716B] "
             >
-              Privacy
+        Privacy statement
             </Link>
             <div className=" border-gray-600 mx-2"></div>
             <Link
               href="/anti-discrimination"
-              className="text-[#79716B] hover:text-white hover:opacity-90"
+              className="text-[#79716B] "
             >
-              Anti-discrimination
+         Anti-discrimination policy
             </Link>
           </div>
         </div>
