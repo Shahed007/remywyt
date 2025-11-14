@@ -128,7 +128,7 @@ const FeaturedTestimonials = () => {
   useEffect(() => {
     const interval = setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % totalMarkers);
-    }, 500);
+    }, 2000);
 
     return () => clearInterval(interval);
   }, []);
