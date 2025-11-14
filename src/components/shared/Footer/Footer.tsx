@@ -33,7 +33,7 @@ export default function Footer() {
 
   return (
     <footer role="contentinfo" className="bg-[#1C1917] text-[#878686]">
-      <div className="container mx-auto px-4 md:px-6 py-10">
+      <div className="max-w-7xl mx-auto px-4 md:px-6 py-10">
         {/* Top Section: Logo, Tagline, Contact & Rating */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
           {/* Left: Logo & Contact Info */}
