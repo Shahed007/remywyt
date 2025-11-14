@@ -484,8 +484,8 @@ const FeaturedTestimonials = () => {
             <div
               className="absolute"
               style={{
-                top: "40%",
-                left: "75%",
+                top: "44%",
+                left: "72.5%",
                 transform: "translate(-50%, -50%)",
               }}
             >
@@ -498,7 +498,7 @@ const FeaturedTestimonials = () => {
               />
               {activeIndex === 8 && (
                 <div
-                  className="absolute left-1/2 -top-14 z-50 pointer-events-none"
+                  className="absolute left-1/2 -top-[50px] z-50 pointer-events-none"
                   style={{ transform: "translateX(-50%)" }}
                 >
                   <div style={{ animation: "fadeInUp 0.4s ease-out forwards" }}>
