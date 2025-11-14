@@ -250,8 +250,8 @@ const FeaturedTestimonials = () => {
             <div
               className="absolute"
               style={{
-                top: "14%",
-                left: "70%",
+                top: "22.5%",
+                left: "67.5%",
                 transform: "translate(-50%, -50%)",
               }}
             >
@@ -420,7 +420,7 @@ const FeaturedTestimonials = () => {
               />
               {activeIndex === 6 && (
                 <div
-                  className="absolute left-1/2 -top-12 z-50 pointer-events-none"
+                  className="absolute left-1/2 top-[95px] z-50 pointer-events-none"
                   style={{ transform: "translateX(-50%)" }}
                 >
                   <div style={{ animation: "fadeInUp 0.4s ease-out forwards" }}>
@@ -445,8 +445,8 @@ const FeaturedTestimonials = () => {
             <div
               className="absolute"
               style={{
-                top: "15%",
-                left: "60%",
+                top: "20.2%",
+                left: "62.2%",
                 transform: "translate(-50%, -50%)",
               }}
             >
@@ -640,8 +640,8 @@ const FeaturedTestimonials = () => {
             <div
               className="absolute"
               style={{
-                top: "60%",
-                left: "45%",
+                top: "50.6%",
+                left: "71.5%",
                 transform: "translate(-50%, -50%)",
               }}
             >
