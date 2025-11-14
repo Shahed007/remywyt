@@ -128,7 +128,7 @@ const FeaturedTestimonials = () => {
   useEffect(() => {
     const interval = setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % totalMarkers);
-    }, 1000);
+    }, 500);
 
     return () => clearInterval(interval);
   }, []);
@@ -161,12 +161,11 @@ const FeaturedTestimonials = () => {
             />
 
             {/* ——— PHILIPPINES ——— */}
-            {/* ——— PHILIPPINES ——— */}
             <div
               className="absolute z-50" // ✅ ensure this wrapper participates in stacking
               style={{
-                top: "12%",
-                left: "57%",
+                top: "42%",
+                left: "83.5%",
                 transform: "translate(-50%, -50%)",
               }}
             >
@@ -180,31 +179,27 @@ const FeaturedTestimonials = () => {
               />
 
               {/* Tooltip */}
-              {activeIndex === 0 && (
-                <div
-                  className="absolute z-[9999] pointer-events-none " // ✅ max priority
-                  style={{
-                    top: "-40px",
-                    left: "140%",
-                    transform: "translateX(-50%)",
-                  }}
-                >
-                  <div style={{ animation: "fadeInUp 0.4s ease-out forwards" }}>
-                    <Image
-                      src={phlinesText}
-                      alt="Philippines"
-                      width={160}
-                      height={40}
-                      className="drop-shadow-lg"
-                      style={{
-                        width: "160px",
-                        height: "auto",
-                        maxWidth: "none",
-                      }}
-                    />
-                  </div>
-                </div>
-              )}
+          {activeIndex === 0 && (
+  <div
+    className="absolute left-1/2 -top-12 z-50 pointer-events-none"
+    style={{ transform: "translateX(-50%)" }} // This centers the tooltip horizontally
+  >
+    <div style={{ animation: "fadeInUp 0.4s ease-out forwards" }}>
+      <Image
+        src={phlinesText}
+        alt="Philippines"
+        width={160}
+        height={40}
+        className="drop-shadow-lg"
+        style={{
+          width: "160px",
+          height: "auto",
+          maxWidth: "none",
+        }}
+      />
+    </div>
+  </div>
+)}
             </div>
 
             {/* ——— NETHERLANDS ——— */}
@@ -247,7 +242,7 @@ const FeaturedTestimonials = () => {
             </div>
 
             {/* ——— UKRAINE ——— */}
-            <div
+            {/* <div
               className="absolute"
               style={{
                 top: "22.5%",
@@ -283,7 +278,7 @@ const FeaturedTestimonials = () => {
                   </div>
                 </div>
               )}
-            </div>
+            </div> */}
 
             {/* ——— PORTUGAL ——— */}
             <div
@@ -301,31 +296,31 @@ const FeaturedTestimonials = () => {
                 height={10}
                 className="w-auto h-auto"
               />
-              {activeIndex === 3 && (
-                <div
-                  className="absolute left-1/2 -top-12 z-50 pointer-events-none"
-                  style={{ transform: "translateX(-50%)" }}
-                >
-                  <div style={{ animation: "fadeInUp 0.4s ease-out forwards" }}>
-                    <Image
-                      src={portugalText}
-                      alt="Portugal"
-                      width={135}
-                      height={40}
-                      className="drop-shadow-lg"
-                      style={{
-                        maxWidth: "none",
-                        height: "auto",
-                        width: "135px",
-                      }}
-                    />
-                  </div>
-                </div>
-              )}
+        {activeIndex === 3 && (
+  <div
+    className="absolute left-1/2 -top-12 z-50 pointer-events-none"
+    style={{ transform: "translateX(-50%)" }}
+  >
+    <div style={{ animation: "fadeInUp 0.4s ease-out forwards" }}>
+      <Image
+        src={portugalText}
+        alt="Portugal"
+        width={135}
+        height={40}
+        className="drop-shadow-lg"
+        style={{
+          maxWidth: "none",
+          height: "auto",
+          width: "135px",
+        }}
+      />
+    </div>
+  </div>
+)}
             </div>
 
             {/* ——— VIETNAM ——— */}
-            <div
+            {/* <div
               className="absolute"
               style={{
                 top: "53%",
@@ -361,10 +356,10 @@ const FeaturedTestimonials = () => {
                   </div>
                 </div>
               )}
-            </div>
+            </div> */}
 
             {/* ——— ROMANIA ——— */}
-            <div
+            {/* <div
               className="absolute"
               style={{
                 top: "29%",
@@ -400,7 +395,7 @@ const FeaturedTestimonials = () => {
                   </div>
                 </div>
               )}
-            </div>
+            </div> */}
 
             {/* ——— LITHUANIA ——— */}
             <div
@@ -418,31 +413,31 @@ const FeaturedTestimonials = () => {
                 height={10}
                 className="w-auto h-auto"
               />
-              {activeIndex === 6 && (
-                <div
-                  className="absolute left-1/2 top-[95px] z-50 pointer-events-none"
-                  style={{ transform: "translateX(-50%)" }}
-                >
-                  <div style={{ animation: "fadeInUp 0.4s ease-out forwards" }}>
-                    <Image
-                      src={lituniaText}
-                      alt="Lithuania"
-                      width={140}
-                      height={40}
-                      className="drop-shadow-lg"
-                      style={{
-                        maxWidth: "none",
-                        height: "auto",
-                        width: "140px",
-                      }}
-                    />
-                  </div>
-                </div>
-              )}
+           {activeIndex === 6 && (
+  <div
+    className="absolute left-1/2 -top-12 z-50 pointer-events-none" // Adjust -top-12 if needed
+    style={{ transform: "translateX(-50%)" }}
+  >
+    <div style={{ animation: "fadeInUp 0.4s ease-out forwards" }}>
+      <Image
+        src={lituniaText}
+        alt="Lithuania"
+        width={140}
+        height={40}
+        className="drop-shadow-lg"
+        style={{
+          maxWidth: "none",
+          height: "auto",
+          width: "140px",
+        }}
+      />
+    </div>
+  </div>
+)}
             </div>
 
             {/* ——— POLAND ——— */}
-            <div
+            {/* <div
               className="absolute"
               style={{
                 top: "20.2%",
@@ -459,7 +454,7 @@ const FeaturedTestimonials = () => {
               />
               {activeIndex === 7 && (
                 <div
-                  className="absolute left-1/2 -top-16 z-50 pointer-events-none"
+                  className="absolute left-1/2 -top-[50px] z-50 pointer-events-none"
                   style={{ transform: "translateX(-50%)" }}
                 >
                   <div style={{ animation: "fadeInUp 0.4s ease-out forwards" }}>
@@ -478,10 +473,10 @@ const FeaturedTestimonials = () => {
                   </div>
                 </div>
               )}
-            </div>
+            </div> */}
 
             {/* ——— SLOVAKIA ——— */}
-            <div
+            {/* <div
               className="absolute"
               style={{
                 top: "44%",
@@ -517,7 +512,7 @@ const FeaturedTestimonials = () => {
                   </div>
                 </div>
               )}
-            </div>
+            </div> */}
 
             {/* ——— HUNGARY ——— */}
             <div
@@ -562,8 +557,8 @@ const FeaturedTestimonials = () => {
             <div
               className="absolute"
               style={{
-                top: "70%",
-                left: "60%",
+                top: "33.4%",
+                left: "62.1%",
                 transform: "translate(-50%, -50%)",
               }}
             >
@@ -679,8 +674,8 @@ const FeaturedTestimonials = () => {
             <div
               className="absolute"
               style={{
-                top: "44.6%",
-                left: "58%",
+                top: "42.4%",
+                left: "58.5%",
                 transform: "translate(-50%, -50%)",
               }}
             >
