@@ -679,8 +679,8 @@ const FeaturedTestimonials = () => {
             <div
               className="absolute"
               style={{
-                top: "50%",
-                left: "30%",
+                top: "44.6%",
+                left: "58%",
                 transform: "translate(-50%, -50%)",
               }}
             >
