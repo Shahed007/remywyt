@@ -242,7 +242,7 @@ const FeaturedTestimonials = () => {
             </div>
 
             {/* ——— UKRAINE ——— */}
-            {/* <div
+            <div
               className="absolute"
               style={{
                 top: "22.5%",
@@ -278,7 +278,7 @@ const FeaturedTestimonials = () => {
                   </div>
                 </div>
               )}
-            </div> */}
+            </div>
 
             {/* ——— PORTUGAL ——— */}
             <div
@@ -320,7 +320,7 @@ const FeaturedTestimonials = () => {
             </div>
 
             {/* ——— VIETNAM ——— */}
-            {/* <div
+            <div
               className="absolute"
               style={{
                 top: "53%",
@@ -356,10 +356,10 @@ const FeaturedTestimonials = () => {
                   </div>
                 </div>
               )}
-            </div> */}
+            </div>
 
             {/* ——— ROMANIA ——— */}
-            {/* <div
+            <div
               className="absolute"
               style={{
                 top: "29%",
@@ -395,7 +395,7 @@ const FeaturedTestimonials = () => {
                   </div>
                 </div>
               )}
-            </div> */}
+            </div>
 
             {/* ——— LITHUANIA ——— */}
             <div
@@ -437,7 +437,7 @@ const FeaturedTestimonials = () => {
             </div>
 
             {/* ——— POLAND ——— */}
-            {/* <div
+            <div
               className="absolute"
               style={{
                 top: "20.2%",
@@ -473,10 +473,10 @@ const FeaturedTestimonials = () => {
                   </div>
                 </div>
               )}
-            </div> */}
+            </div>
 
             {/* ——— SLOVAKIA ——— */}
-            {/* <div
+            <div
               className="absolute"
               style={{
                 top: "44%",
@@ -512,7 +512,7 @@ const FeaturedTestimonials = () => {
                   </div>
                 </div>
               )}
-            </div> */}
+            </div>
 
             {/* ——— HUNGARY ——— */}
             <div
