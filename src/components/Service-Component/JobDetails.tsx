@@ -22,7 +22,7 @@ export default function JobDetails({
   jobCategory,
   workingHours,
   tags,
-  applicationsCount,
+  // applicationsCount,
   location,
   employmentType,
   user,
@@ -64,9 +64,9 @@ export default function JobDetails({
           <p>
             <span className="font-medium">Functiecategorie:</span> {jobCategory?.name}
           </p>
-          <p>
+          {/* <p>
             <span className="font-medium">Aantal sollicitaties:</span> {applicationsCount}
-          </p>
+          </p> */}
         </div>
 <button
   type="button"
