@@ -7,7 +7,7 @@ import CountryFlag from "react-country-flag";
 import "swiper/css";
 import "swiper/css/pagination";
 import Link from "next/link";
-import Image from "next/image";
+
 
 import mapImg from "@/assets/map2.png";
 import yellowDot from "@/assets/dot.png";
@@ -27,6 +27,7 @@ import bangladeshText from "@/assets/bangladeshText.png";
 import ukrainText from "@/assets/ukrainText.png";
 import turkeyText from "@/assets/turkeyText.png";
 import romaniaText from "@/assets/romaniaText.png";
+import Image from "next/image";
 
 type Testimonial = {
   id: number;
@@ -74,7 +75,7 @@ const testimonials: Testimonial[] = [
     name: "EMANUIL",
     role: "E&I Technician",
     country: "Russia",
-    countryCode: "BG",
+    countryCode: "RU", // Fixed from BG → RU
     avatar: "/images/a4.png",
     quote:
       "HTC Techniek is an excellent company. I have worked with HTC for nearly a year and have not experienced any issues. The staff are friendly and professional.",
@@ -102,7 +103,7 @@ const TestimonialCard = ({
         />
         <div className="flex items-center gap-2">
           <div className="gap-2">
-            <div className="flex text-left text-sm font-bold  items-center uppercase gap-2">
+            <div className="flex text-left text-sm font-bold items-center uppercase gap-2">
               {name}
               <CountryFlag
                 countryCode={countryCode}
@@ -111,7 +112,6 @@ const TestimonialCard = ({
                 aria-label={country}
               />
             </div>
-
             <p className="text-xs text-gray-500">{role}</p>
           </div>
         </div>
@@ -162,14 +162,13 @@ const FeaturedTestimonials = () => {
 
             {/* ——— PHILIPPINES ——— */}
             <div
-              className="absolute z-50" // ✅ ensure this wrapper participates in stacking
+              className={`absolute ${activeIndex === 0 ? "z-[1000] isolate" : "z-40"}`}
               style={{
                 top: "42%",
                 left: "83.5%",
                 transform: "translate(-50%, -50%)",
               }}
             >
-              {/* Yellow Dot */}
               <Image
                 src={yellowDot}
                 alt="Philippines"
@@ -177,34 +176,32 @@ const FeaturedTestimonials = () => {
                 height={10}
                 className="w-auto h-auto"
               />
-
-              {/* Tooltip */}
-          {activeIndex === 0 && (
-  <div
-    className="absolute left-1/2 -top-12 z-50 pointer-events-none"
-    style={{ transform: "translateX(-50%)" }} // This centers the tooltip horizontally
-  >
-    <div style={{ animation: "fadeInUp 0.4s ease-out forwards" }}>
-      <Image
-        src={phlinesText}
-        alt="Philippines"
-        width={160}
-        height={40}
-        className="drop-shadow-lg"
-        style={{
-          width: "160px",
-          height: "auto",
-          maxWidth: "none",
-        }}
-      />
-    </div>
-  </div>
-)}
+              {activeIndex === 0 && (
+                <div
+                  className="absolute left-1/2 -top-12 z-[999] pointer-events-none"
+                  style={{ transform: "translateX(-50%)" }}
+                >
+                  <div style={{ animation: "fadeInUp 0.4s ease-out forwards" }}>
+                    <Image
+                      src={phlinesText}
+                      alt="Philippines"
+                      width={160}
+                      height={40}
+                      className="drop-shadow-lg"
+                      style={{
+                        width: "160px",
+                        height: "auto",
+                        maxWidth: "none",
+                      }}
+                    />
+                  </div>
+                </div>
+              )}
             </div>
 
             {/* ——— NETHERLANDS ——— */}
             <div
-              className="absolute"
+              className={`absolute ${activeIndex === 1 ? "z-[1000] isolate" : "z-40"}`}
               style={{
                 top: "9.4%",
                 left: "54.5%",
@@ -220,20 +217,20 @@ const FeaturedTestimonials = () => {
               />
               {activeIndex === 1 && (
                 <div
-                  className="absolute left-1/2 -top-[52px] z-50 pointer-events-none"
+                  className="absolute left-1/2 -top-12 z-[999] pointer-events-none"
                   style={{ transform: "translateX(-50%)" }}
                 >
                   <div style={{ animation: "fadeInUp 0.4s ease-out forwards" }}>
                     <Image
                       src={netherlandsText}
                       alt="Netherlands"
-                      width={160}
+                      width={180}
                       height={40}
                       className="drop-shadow-lg"
                       style={{
-                        maxWidth: "none",
-                        height: "auto",
                         width: "180px",
+                        height: "auto",
+                        maxWidth: "none",
                       }}
                     />
                   </div>
@@ -243,7 +240,7 @@ const FeaturedTestimonials = () => {
 
             {/* ——— UKRAINE ——— */}
             <div
-              className="absolute"
+              className={`absolute ${activeIndex === 2 ? "z-[1000] isolate" : "z-40"}`}
               style={{
                 top: "22.5%",
                 left: "67.5%",
@@ -259,7 +256,7 @@ const FeaturedTestimonials = () => {
               />
               {activeIndex === 2 && (
                 <div
-                  className="absolute left-1/2 -top-12 z-50 pointer-events-none"
+                  className="absolute left-1/2 -top-12 z-[999] pointer-events-none"
                   style={{ transform: "translateX(-50%)" }}
                 >
                   <div style={{ animation: "fadeInUp 0.4s ease-out forwards" }}>
@@ -270,9 +267,9 @@ const FeaturedTestimonials = () => {
                       height={40}
                       className="drop-shadow-lg"
                       style={{
-                        maxWidth: "none",
-                        height: "auto",
                         width: "130px",
+                        height: "auto",
+                        maxWidth: "none",
                       }}
                     />
                   </div>
@@ -282,7 +279,7 @@ const FeaturedTestimonials = () => {
 
             {/* ——— PORTUGAL ——— */}
             <div
-              className="absolute"
+              className={`absolute ${activeIndex === 3 ? "z-[1000] isolate" : "z-40"}`}
               style={{
                 top: "22.55%",
                 left: "48.5%",
@@ -296,32 +293,32 @@ const FeaturedTestimonials = () => {
                 height={10}
                 className="w-auto h-auto"
               />
-        {activeIndex === 3 && (
-  <div
-    className="absolute left-1/2 -top-12 z-50 pointer-events-none"
-    style={{ transform: "translateX(-50%)" }}
-  >
-    <div style={{ animation: "fadeInUp 0.4s ease-out forwards" }}>
-      <Image
-        src={portugalText}
-        alt="Portugal"
-        width={135}
-        height={40}
-        className="drop-shadow-lg"
-        style={{
-          maxWidth: "none",
-          height: "auto",
-          width: "135px",
-        }}
-      />
-    </div>
-  </div>
-)}
+              {activeIndex === 3 && (
+                <div
+                  className="absolute left-1/2 -top-12 z-[999] pointer-events-none"
+                  style={{ transform: "translateX(-50%)" }}
+                >
+                  <div style={{ animation: "fadeInUp 0.4s ease-out forwards" }}>
+                    <Image
+                      src={portugalText}
+                      alt="Portugal"
+                      width={135}
+                      height={40}
+                      className="drop-shadow-lg"
+                      style={{
+                        width: "135px",
+                        height: "auto",
+                        maxWidth: "none",
+                      }}
+                    />
+                  </div>
+                </div>
+              )}
             </div>
 
             {/* ——— VIETNAM ——— */}
             <div
-              className="absolute"
+              className={`absolute ${activeIndex === 4 ? "z-[1000] isolate" : "z-40"}`}
               style={{
                 top: "53%",
                 left: "80.6%",
@@ -337,7 +334,7 @@ const FeaturedTestimonials = () => {
               />
               {activeIndex === 4 && (
                 <div
-                  className="absolute left-1/2 -top-12 z-50 pointer-events-none"
+                  className="absolute left-1/2 -top-12 z-[999] pointer-events-none"
                   style={{ transform: "translateX(-50%)" }}
                 >
                   <div style={{ animation: "fadeInUp 0.4s ease-out forwards" }}>
@@ -348,9 +345,9 @@ const FeaturedTestimonials = () => {
                       height={40}
                       className="drop-shadow-lg"
                       style={{
-                        maxWidth: "none",
-                        height: "auto",
                         width: "140px",
+                        height: "auto",
+                        maxWidth: "none",
                       }}
                     />
                   </div>
@@ -360,7 +357,7 @@ const FeaturedTestimonials = () => {
 
             {/* ——— ROMANIA ——— */}
             <div
-              className="absolute"
+              className={`absolute ${activeIndex === 5 ? "z-[1000] isolate" : "z-40"}`}
               style={{
                 top: "29%",
                 left: "61%",
@@ -376,7 +373,7 @@ const FeaturedTestimonials = () => {
               />
               {activeIndex === 5 && (
                 <div
-                  className="absolute left-1/2 -top-[10px] z-50 pointer-events-none"
+                  className="absolute left-1/2 -top-12 z-[999] pointer-events-none"
                   style={{ transform: "translateX(-50%)" }}
                 >
                   <div style={{ animation: "fadeInUp 0.4s ease-out forwards" }}>
@@ -387,9 +384,9 @@ const FeaturedTestimonials = () => {
                       height={50}
                       className="drop-shadow-lg"
                       style={{
-                        maxWidth: "none",
-                        height: "auto",
                         width: "140px",
+                        height: "auto",
+                        maxWidth: "none",
                       }}
                     />
                   </div>
@@ -399,7 +396,7 @@ const FeaturedTestimonials = () => {
 
             {/* ——— LITHUANIA ——— */}
             <div
-              className="absolute"
+              className={`absolute ${activeIndex === 6 ? "z-[1000] isolate" : "z-40"}`}
               style={{
                 top: "11.5%",
                 left: "64.5%",
@@ -413,32 +410,32 @@ const FeaturedTestimonials = () => {
                 height={10}
                 className="w-auto h-auto"
               />
-           {activeIndex === 6 && (
-  <div
-    className="absolute left-1/2 -top-12 z-50 pointer-events-none" // Adjust -top-12 if needed
-    style={{ transform: "translateX(-50%)" }}
-  >
-    <div style={{ animation: "fadeInUp 0.4s ease-out forwards" }}>
-      <Image
-        src={lituniaText}
-        alt="Lithuania"
-        width={140}
-        height={40}
-        className="drop-shadow-lg"
-        style={{
-          maxWidth: "none",
-          height: "auto",
-          width: "140px",
-        }}
-      />
-    </div>
-  </div>
-)}
+              {activeIndex === 6 && (
+                <div
+                  className="absolute left-1/2 -top-12 z-[999] pointer-events-none"
+                  style={{ transform: "translateX(-50%)" }}
+                >
+                  <div style={{ animation: "fadeInUp 0.4s ease-out forwards" }}>
+                    <Image
+                      src={lituniaText}
+                      alt="Lithuania"
+                      width={140}
+                      height={40}
+                      className="drop-shadow-lg"
+                      style={{
+                        width: "140px",
+                        height: "auto",
+                        maxWidth: "none",
+                      }}
+                    />
+                  </div>
+                </div>
+              )}
             </div>
 
             {/* ——— POLAND ——— */}
             <div
-              className="absolute"
+              className={`absolute ${activeIndex === 7 ? "z-[1000] isolate" : "z-40"}`}
               style={{
                 top: "20.2%",
                 left: "62.2%",
@@ -454,7 +451,7 @@ const FeaturedTestimonials = () => {
               />
               {activeIndex === 7 && (
                 <div
-                  className="absolute left-1/2 -top-[50px] z-50 pointer-events-none"
+                  className="absolute left-1/2 -top-12 z-[999] pointer-events-none"
                   style={{ transform: "translateX(-50%)" }}
                 >
                   <div style={{ animation: "fadeInUp 0.4s ease-out forwards" }}>
@@ -465,9 +462,9 @@ const FeaturedTestimonials = () => {
                       height={40}
                       className="drop-shadow-lg"
                       style={{
-                        maxWidth: "none",
-                        height: "auto",
                         width: "130px",
+                        height: "auto",
+                        maxWidth: "none",
                       }}
                     />
                   </div>
@@ -477,7 +474,7 @@ const FeaturedTestimonials = () => {
 
             {/* ——— SLOVAKIA ——— */}
             <div
-              className="absolute"
+              className={`absolute ${activeIndex === 8 ? "z-[1000] isolate" : "z-40"}`}
               style={{
                 top: "44%",
                 left: "72.5%",
@@ -493,7 +490,7 @@ const FeaturedTestimonials = () => {
               />
               {activeIndex === 8 && (
                 <div
-                  className="absolute left-1/2 -top-[50px] z-50 pointer-events-none"
+                  className="absolute left-1/2 -top-12 z-[999] pointer-events-none"
                   style={{ transform: "translateX(-50%)" }}
                 >
                   <div style={{ animation: "fadeInUp 0.4s ease-out forwards" }}>
@@ -504,9 +501,9 @@ const FeaturedTestimonials = () => {
                       height={60}
                       className="drop-shadow-lg"
                       style={{
-                        maxWidth: "none",
-                        height: "auto",
                         width: "140px",
+                        height: "auto",
+                        maxWidth: "none",
                       }}
                     />
                   </div>
@@ -516,7 +513,7 @@ const FeaturedTestimonials = () => {
 
             {/* ——— HUNGARY ——— */}
             <div
-              className="absolute"
+              className={`absolute ${activeIndex === 9 ? "z-[1000] isolate" : "z-40"}`}
               style={{
                 top: "30.9%",
                 left: "56.8%",
@@ -532,7 +529,7 @@ const FeaturedTestimonials = () => {
               />
               {activeIndex === 9 && (
                 <div
-                  className="absolute left-1/2 -top-[14%] z-50 pointer-events-none"
+                  className="absolute left-1/2 -top-12 z-[999] pointer-events-none"
                   style={{ transform: "translateX(-50%)" }}
                 >
                   <div style={{ animation: "fadeInUp 0.4s ease-out forwards" }}>
@@ -543,9 +540,9 @@ const FeaturedTestimonials = () => {
                       height={40}
                       className="drop-shadow-lg"
                       style={{
-                        maxWidth: "none",
-                        height: "auto",
                         width: "140px",
+                        height: "auto",
+                        maxWidth: "none",
                       }}
                     />
                   </div>
@@ -555,7 +552,7 @@ const FeaturedTestimonials = () => {
 
             {/* ——— BULGARIA ——— */}
             <div
-              className="absolute"
+              className={`absolute ${activeIndex === 10 ? "z-[1000] isolate" : "z-40"}`}
               style={{
                 top: "33.4%",
                 left: "62.1%",
@@ -571,7 +568,7 @@ const FeaturedTestimonials = () => {
               />
               {activeIndex === 10 && (
                 <div
-                  className="absolute left-1/2 -top-12 z-50 pointer-events-none"
+                  className="absolute left-1/2 -top-12 z-[999] pointer-events-none"
                   style={{ transform: "translateX(-50%)" }}
                 >
                   <div style={{ animation: "fadeInUp 0.4s ease-out forwards" }}>
@@ -582,9 +579,9 @@ const FeaturedTestimonials = () => {
                       height={40}
                       className="drop-shadow-lg"
                       style={{
-                        maxWidth: "none",
-                        height: "auto",
                         width: "130px",
+                        height: "auto",
+                        maxWidth: "none",
                       }}
                     />
                   </div>
@@ -594,7 +591,7 @@ const FeaturedTestimonials = () => {
 
             {/* ——— BANGLADESH ——— */}
             <div
-              className="absolute"
+              className={`absolute ${activeIndex === 11 ? "z-[1000] isolate" : "z-40"}`}
               style={{
                 top: "46.85%",
                 left: "75.2%",
@@ -610,20 +607,20 @@ const FeaturedTestimonials = () => {
               />
               {activeIndex === 11 && (
                 <div
-                  className="absolute left-1/2 -top-12 z-50 pointer-events-none"
+                  className="absolute left-1/2 -top-12 z-[999] pointer-events-none"
                   style={{ transform: "translateX(-50%)" }}
                 >
                   <div style={{ animation: "fadeInUp 0.4s ease-out forwards" }}>
                     <Image
                       src={bangladeshText}
                       alt="Bangladesh"
-                      width={300}
-                      height={180}
+                      width={160}
+                      height={40}
                       className="drop-shadow-lg"
                       style={{
-                        maxWidth: "none",
-                        height: "auto",
                         width: "160px",
+                        height: "auto",
+                        maxWidth: "none",
                       }}
                     />
                   </div>
@@ -633,7 +630,7 @@ const FeaturedTestimonials = () => {
 
             {/* ——— INDIA ——— */}
             <div
-              className="absolute"
+              className={`absolute ${activeIndex === 12 ? "z-[1000] isolate" : "z-40"}`}
               style={{
                 top: "50.6%",
                 left: "71.5%",
@@ -649,7 +646,7 @@ const FeaturedTestimonials = () => {
               />
               {activeIndex === 12 && (
                 <div
-                  className="absolute left-1/2 -top-12 z-50 pointer-events-none"
+                  className="absolute left-1/2 -top-12 z-[999] pointer-events-none"
                   style={{ transform: "translateX(-50%)" }}
                 >
                   <div style={{ animation: "fadeInUp 0.4s ease-out forwards" }}>
@@ -660,9 +657,9 @@ const FeaturedTestimonials = () => {
                       height={40}
                       className="drop-shadow-lg"
                       style={{
-                        maxWidth: "none",
-                        height: "auto",
                         width: "110px",
+                        height: "auto",
+                        maxWidth: "none",
                       }}
                     />
                   </div>
@@ -672,7 +669,7 @@ const FeaturedTestimonials = () => {
 
             {/* ——— TURKEY ——— */}
             <div
-              className="absolute"
+              className={`absolute ${activeIndex === 13 ? "z-[1000] isolate" : "z-40"}`}
               style={{
                 top: "42.4%",
                 left: "58.5%",
@@ -688,7 +685,7 @@ const FeaturedTestimonials = () => {
               />
               {activeIndex === 13 && (
                 <div
-                  className="absolute left-1/2 -top-12 z-50 pointer-events-none"
+                  className="absolute left-1/2 -top-12 z-[999] pointer-events-none"
                   style={{ transform: "translateX(-50%)" }}
                 >
                   <div style={{ animation: "fadeInUp 0.4s ease-out forwards" }}>
@@ -699,9 +696,9 @@ const FeaturedTestimonials = () => {
                       height={40}
                       className="drop-shadow-lg"
                       style={{
-                        maxWidth: "none",
-                        height: "auto",
                         width: "115px",
+                        height: "auto",
+                        maxWidth: "none",
                       }}
                     />
                   </div>
