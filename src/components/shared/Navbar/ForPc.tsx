@@ -7,6 +7,7 @@ import { Button, Drawer } from "antd";
 import { MenuOutlined} from "@ant-design/icons";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
+import LanguageSelector from "../GoogleTranslate/LanguageSelector";
 // import LanguageSelector from "../GoogleTranslate/LanguageSelector";
 
 
@@ -56,7 +57,7 @@ export default function Navbar() {
             {/* Right side */}
             <div className="flex items-center gap-3 justify-self-end">
               {/* Language Selector */}
-              {/* <LanguageSelector /> */}
+              <LanguageSelector/>
 
               {/* Contact */}
               <div className="hidden md:block">
