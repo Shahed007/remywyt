@@ -22,7 +22,7 @@ export default function JobDetails({
   jobCategory,
   workingHours,
   tags,
-  // applicationsCount,
+  applicationsCount,
   location,
   employmentType,
   user,
@@ -31,7 +31,7 @@ export default function JobDetails({
     <div className="mx-auto space-y-4">
       {/* Job Details Card */}
       <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
-        <h2 className="text-lg font-bold mb-4">Vacaturedetails</h2>
+        <h2 className="text-lg font-bold mb-4">Job details</h2>
         <ul className="space-y-2 text-gray-700">
           {location && (
             <li className="flex items-center gap-2">
@@ -41,7 +41,7 @@ export default function JobDetails({
           )}
           <li className="flex items-center gap-2">
             <span className="w-2 h-2 bg-gray-400 rounded-full"></span>
-            {workingHours.from} – {workingHours?.to} uur/week
+            {workingHours.from} to {workingHours?.to} hours/week
             {employmentType && (
               <span className="bg-yellow-100 text-yellow-700 text-xs font-medium px-2 py-0.5 rounded ml-2">
                 {employmentType}
@@ -50,23 +50,23 @@ export default function JobDetails({
           </li>
           <li className="flex items-center gap-2">
             <span className="w-2 h-2 bg-gray-400 rounded-full"></span>
-            {salary?.currency} {salary?.from} – {salary?.to} / {salary?.period}
+            {salary?.currency} {salary?.from} to {salary?.to} / {salary?.period}
           </li>
         </ul>
 
         <div className="mt-4 text-sm text-gray-800 space-y-1">
           <p>
-            <span className="font-medium">Opleidingsniveau:</span> {educationLevel?.name}
+            <span className="font-medium">Education level:</span> {educationLevel?.name}
           </p>
           <p>
             <span className="font-medium">Seniority:</span> {seniority?.name}
           </p>
           <p>
-            <span className="font-medium">Functiecategorie:</span> {jobCategory?.name}
+            <span className="font-medium">Job category:</span> {jobCategory?.name}
           </p>
-          {/* <p>
-            <span className="font-medium">Aantal sollicitaties:</span> {applicationsCount}
-          </p> */}
+          <p>
+            <span className="font-medium">Numbers of applications:</span> {applicationsCount}
+          </p>
         </div>
 <button
   type="button"
@@ -78,7 +78,7 @@ export default function JobDetails({
   }}
   className="mt-4 bg-yellow-400 hover:bg-yellow-500 text-black font-semibold px-4 py-2 rounded text-sm"
 >
-  SOLLICITEER NU
+APPLY NOW
 </button>
 
         {/* <Link href="/vacancies/123#application-form">
@@ -107,7 +107,7 @@ export default function JobDetails({
       {user && (
         <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
           <p className="text-gray-700 text-sm mb-4">
-            Heb je vragen over deze vacature? Neem gerust contact op met:
+        If you have questions about this vacancy, feel free to contact: 
           </p>
           <p className="font-bold mb-4">{user?.firstName} {user?.lastName}</p>
 

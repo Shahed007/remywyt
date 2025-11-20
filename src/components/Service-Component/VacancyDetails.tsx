@@ -134,7 +134,7 @@ function VacancyDetails({ id }: VacancyDetailsProps) {
                 <VacancyMap location={vacancy.location} />
               </motion.div>
               <motion.div id="apply-now-section" className="mt-5" {...fadeInUp}>
-                <ApplicationForm vacancyId={vacancy?.id} />
+                <ApplicationForm vacancyId={vacancy?.id} title={vacancy?.title} />
               </motion.div>
             </div>
           </div>
