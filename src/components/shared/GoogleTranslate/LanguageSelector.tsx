@@ -9,7 +9,9 @@ const LANGUAGES = [
   { code: "ar", label: "Arabic", flag: "https://flagcdn.com/h40/kw.png" },
   { code: "fr", label: "French", flag: "https://flagcdn.com/h40/fr.png" },
   { code: "de", label: "German", flag: "https://flagcdn.com/h40/de.png" },
+  { code: "nl", label: "Dutch", flag: "https://flagcdn.com/h40/nl.png" },  // Added Dutch
 ];
+
 
 
 export default function LanguageSelector() {
