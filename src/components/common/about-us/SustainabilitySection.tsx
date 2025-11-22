@@ -5,25 +5,25 @@ import Image from "next/image";
 
 const data = [
   {
-    img: "/images/Sustainbility/car.png",
+    img: "/images/sustainbility/car.png",
     title: "Efficient transportation",
     description:
       "We minimize travel movements and increasingly opt for sustainable transport solutions, such as carpooling and electric vehicles.",
   },
   {
-    img: "/images/Sustainbility/building.png",
+    img: "/images/sustainbility/building.png",
     title: "Sustainable offices",
     description:
       "Our facilities are energy-efficient, and where possible, we use green electricity.",
   },
   {
-    img: "/images/Sustainbility/laptop.png",
+    img: "/images/sustainbility/laptop.png",
     title: "Digitalization",
     description:
       "By promoting digital processes and online meetings, we reduce unnecessary paper usage and travel.",
   },
   {
-    img: "/images/Sustainbility/Frame.png",
+    img: "/images/sustainbility/Frame.png",
     title: "Working with sustainable partners",
     description:
       "We collaborate with suppliers and clients who share the same commitment to sustainability.",
