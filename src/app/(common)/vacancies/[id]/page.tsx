@@ -8,7 +8,7 @@ function VacancyDetailsPage() {
   const id = useParams().id as string;
 
   return (
-    <div>
+    <div className="">
       <VacancyDetails id={id} />
     </div>
   );

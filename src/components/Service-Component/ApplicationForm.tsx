@@ -139,7 +139,7 @@ const ApplicationForm: React.FC<ApplicationFormProps> = ({ vacancyId ,title}) =>
   };
 
   return (
-    <div className="max-w-2xl mx-auto bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+    <div className="md:max-w-2xl mx-auto bg-white rounded-xl p-6 shadow-sm border border-gray-100">
       <h2 className="text-xl font-bold mb-2">Apply Now</h2>
       <p className="text-gray-600 text-sm mb-6">
         Vacancies like {title} are usually filled very
