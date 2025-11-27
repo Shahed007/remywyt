@@ -62,7 +62,7 @@ const testimonials: Testimonial[] = [
   },
   {
     id: 3,
-    name: "ALXANDRU",
+    name: "ALEXANDRU" ,
     role: "E&I Technician",
     country: "Moldova",
     countryCode: "RO",
@@ -74,8 +74,8 @@ const testimonials: Testimonial[] = [
     id: 4,
     name: "EMANUIL",
     role: "E&I Technician",
-    country: "Russia",
-    countryCode: "RU", // Fixed from BG → RU
+    country: "Bulgaria",
+    countryCode: "BG", // Fixed from BG → RU
     avatar: "/images/a4.png",
     quote:
       "HTC Techniek is an excellent company. I have worked with HTC for nearly a year and have not experienced any issues. The staff are friendly and professional.",
