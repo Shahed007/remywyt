@@ -1,36 +1,93 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Next.js Application
 
-## Getting Started
+This is a **Next.js** application bootstrapped with **create-next-app**. It runs using **Node.js** and **npm**.
 
-First, run the development server:
+---
+
+## 📦 How to Open the Project (From ZIP File)
+
+Follow these steps after you download and unzip the project:
+
+### 1️⃣ Unzip the Project
+
+Extract the ZIP file to any folder on your computer.
+
+### 2️⃣ Open the Project Folder
+
+Open the extracted folder in your code editor (VS Code recommended).
+
+### 3️⃣ Install Dependencies
+
+Make sure **Node.js** is installed on your system, then run:
+
+```bash
+npm i
+```
+
+This will install all required packages listed in `package.json`.
+
+### 4️⃣ Run the Development Server
+
+Start the local development server with:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-<!-- Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 5️⃣ Open in Browser
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Once the server starts, open your browser and go to:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+http://localhost:3000
+```
 
-## Learn More
+You should now see the application running.
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🔁 Replacing the Base API (Redux Toolkit Query)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+If your project uses **Redux Toolkit Query**, replace your existing base API file with the following:
 
-## Deploy on Vercel
+**File path:**
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```
+src/redux/api/baseApi.ts
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details. -->
+This base API:
+
+* Uses `fetchBaseQuery`
+* Automatically attaches the access token from Redux state
+* Handles **401 errors** by refreshing the token
+* Logs the user out if refresh fails
+
+Make sure this file fully replaces your old `baseApi.ts` implementation.
+
+---
+
+## 🛠 Editing the Project
+
+* Main page file: `app/page.tsx`
+* The page automatically updates when you save changes.
+
+---
+
+## 📚 Learn More
+
+* [Next.js Documentation](https://nextjs.org/docs)
+* [Learn Next.js](https://nextjs.org/learn)
+
+---
+
+## 🚀 Deployment
+
+You can deploy this project easily using **Vercel**, the platform built by the creators of Next.js.
+
+For more details, visit:
+[https://nextjs.org/docs/app/building-your-application/deploying](https://nextjs.org/docs/app/building-your-application/deploying)
+
+---
+
+✅ You are now ready to run and develop this Next.js project!
